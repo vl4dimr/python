@@ -1,0 +1,14 @@
+muestra,roca,ley_cu_pct,tonelaje_t
+G01,Andesita,0.2,100
+G02,Andesita,0.4,200
+G03,Andesita,,300
+G04,Andesita,0.8,400
+G05,Diorita,0.5,150
+G06,Diorita,0.7,250
+G07,Diorita,-0.9,350
+G08,Diorita,1.1,250
+G09,Brecha,0.1,200
+G10,Brecha,0.3,100
+G11,Brecha,0.5,400
+G12,Brecha,0.7,300
+G01,Andesita,0.2,100

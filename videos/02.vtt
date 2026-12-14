@@ -1,0 +1,46 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.542
+Una buena petición indica contexto, datos, regla, salida y una prueba. En
+
+00:00:05.542 --> 00:00:11.084
+este ejercicio clasificamos muestras usando una ley de corte de cero punto
+
+00:00:11.084 --> 00:00:12.470
+cincuenta por ciento.
+
+00:00:15.470 --> 00:00:22.051
+La regla dice: si la ley es mayor o igual al corte, cumple corte. El símbolo
+
+00:00:22.051 --> 00:00:26.987
+mayor o igual incluye la muestra que tiene exactamente cero punto cincuenta
+
+00:00:26.987 --> 00:00:27.810
+por ciento.
+
+00:00:30.810 --> 00:00:36.364
+Ejecuta el bloque del martes. Revisa la etiqueta de cada muestra. Si la
+
+00:00:36.364 --> 00:00:41.064
+inteligencia artificial usó solo mayor que, pídele corregir la comparación e
+
+00:00:41.064 --> 00:00:43.200
+incluir una prueba con igualdad.
+
+00:00:46.200 --> 00:00:51.641
+Una ley negativa o superior a cien por ciento necesita revisión. El código
+
+00:00:51.641 --> 00:00:56.664
+no debe etiquetarla como una muestra normal. Conserva el dato original y
+
+00:00:56.664 --> 00:00:57.920
+revisa su procedencia.
+
+00:01:00.920 --> 00:01:06.272
+Con los doce datos simulados y corte de cero punto cinco, ocho muestras
+
+00:01:06.272 --> 00:01:11.624
+cumplen y cuatro quedan bajo corte. Repite con cero punto siete. Esta vez
+
+00:01:11.624 --> 00:01:12.447
+cumplen cinco.

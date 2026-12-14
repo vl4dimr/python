@@ -1,0 +1,17 @@
+Abrir el curso en Google Colab
+Voz sintética: ElevenLabs, Brian.
+
+Prepara tu espacio
+Abre el aula y tu navegador. Ten a mano tu cuenta de Google. Trabajaremos con una copia personal del cuaderno, para que puedas repetir los pasos con tranquilidad.
+
+Descarga el cuaderno
+En el aula, entra al lunes y pulsa Descargar cuaderno. El archivo termina en punto i pe i griega ene be. Conserva su nombre para reconocerlo al subirlo.
+
+Sube el archivo a Colab
+Entra a colab punto research punto google punto com. Busca Archivo, luego Subir cuaderno y elige el archivo descargado. Los nombres de los menús pueden variar.
+
+Guarda y ejecuta
+Guarda una copia con tu nombre en Google Drive. Después pulsa el triángulo que está a la izquierda de la primera celda de código. Espera el resultado debajo.
+
+Pausa y prueba
+Pausa el video. Ejecuta la primera celda y comprueba que apareció la frase. Al finalizar, guarda en Drive y descarga una copia del cuaderno para conservar tu trabajo.

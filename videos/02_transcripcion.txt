@@ -1,0 +1,17 @@
+Pedir a la IA y comprobar el límite
+Voz sintética: ElevenLabs, Brian.
+
+Pide una regla precisa
+Una buena petición indica contexto, datos, regla, salida y una prueba. En este ejercicio clasificamos muestras usando una ley de corte de cero punto cincuenta por ciento.
+
+Incluye la igualdad
+La regla dice: si la ley es mayor o igual al corte, cumple corte. El símbolo mayor o igual incluye la muestra que tiene exactamente cero punto cincuenta por ciento.
+
+Ejecuta y observa
+Ejecuta el bloque del martes. Revisa la etiqueta de cada muestra. Si la inteligencia artificial usó solo mayor que, pídele corregir la comparación e incluir una prueba con igualdad.
+
+Revisa datos imposibles
+Una ley negativa o superior a cien por ciento necesita revisión. El código no debe etiquetarla como una muestra normal. Conserva el dato original y revisa su procedencia.
+
+Pausa y verifica doce muestras
+Con los doce datos simulados y corte de cero punto cinco, ocho muestras cumplen y cuatro quedan bajo corte. Repite con cero punto siete. Esta vez cumplen cinco.

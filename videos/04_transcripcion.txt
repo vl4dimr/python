@@ -1,0 +1,20 @@
+Leer gráficos y comprobar recuperación
+Voz sintética: ElevenLabs, Brian.
+
+Elige el gráfico
+El histograma agrupa las leyes en intervalos y cuenta muestras. La curva muestra la recuperación en el tiempo. Elige el gráfico según la pregunta que quieras responder.
+
+Revisa los ejes
+En el histograma, el eje horizontal muestra ley de cobre en porcentaje. El eje vertical muestra número de muestras. Cambia los intervalos y verifica que sigan entrando las doce muestras.
+
+Lee una observación
+La prueba simulada registra ochenta por ciento de recuperación a los treinta minutos. A los sesenta minutos registra ochenta y seis por ciento. Son valores acumulados y no deben sumarse.
+
+Aplica recuperación al cobre
+Si el material contiene doce toneladas de cobre y la recuperación es ochenta por ciento, se recuperan nueve punto seis toneladas de cobre. No son toneladas de concentrado.
+
+Comprueba el balance
+Al restar nueve punto seis de doce, quedan dos punto cuatro toneladas de cobre no recuperado. En este balance simplificado, ambas cantidades suman las doce toneladas iniciales.
+
+Pausa y explica
+Pausa y ejecuta los dos gráficos. Descarga las imágenes y escribe tres observaciones con sus unidades. Incluye una limitación: estos datos simulados no predicen el comportamiento de otra operación.

@@ -1,0 +1,20 @@
+Leer Excel y elegir el promedio
+Voz sintética: ElevenLabs, Brian.
+
+Prepara el Excel
+Descarga el Excel de práctica y súbelo al panel Archivos de Colab. Tiene una hoja llamada Muestras. Cada fila representa un lote simulado con ley de cobre y tonelaje seco.
+
+Lee y comprueba
+La función read excel lee la hoja. Antes de resumir, revisa los nombres de columnas, los datos faltantes y los códigos repetidos. Un vacío no significa cero.
+
+Distingue dos preguntas
+La media simple da el mismo peso a cada muestra. La ponderada usa el tonelaje que cada lote representa. Si los tonelajes son diferentes, esas dos medias pueden ser distintas.
+
+Verifica Andesita
+Para Andesita, multiplica cada ley por su tonelaje. Suma esos productos y divide entre mil toneladas. La media simple es cero punto cinco y la ponderada cero punto seis por ciento.
+
+Comprueba y exporta
+En el conjunto completo hay tres mil toneladas y diecinueve toneladas de cobre contenido. La ley ponderada es cero punto seis tres tres tres por ciento. Exporta el resumen y ábrelo en Excel.
+
+Pausa y revisa errores
+El archivo de desafío contiene un vacío, una ley negativa y un código repetido. Identifícalos sin borrar filas. Documenta cada incidencia antes de calcular o corregir cualquier dato.

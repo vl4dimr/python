@@ -1,0 +1,55 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.544
+Descarga el Excel de práctica y súbelo al panel Archivos de Colab. Tiene una
+
+00:00:05.544 --> 00:00:10.296
+hoja llamada Muestras. Cada fila representa un lote simulado con ley de
+
+00:00:10.296 --> 00:00:11.880
+cobre y tonelaje seco.
+
+00:00:14.880 --> 00:00:21.268
+La función read excel lee la hoja. Antes de resumir, revisa los nombres de
+
+00:00:21.268 --> 00:00:26.744
+columnas, los datos faltantes y los códigos repetidos. Un vacío no significa
+
+00:00:26.744 --> 00:00:27.200
+cero.
+
+00:00:30.200 --> 00:00:36.425
+La media simple da el mismo peso a cada muestra. La ponderada usa el
+
+00:00:36.425 --> 00:00:41.761
+tonelaje que cada lote representa. Si los tonelajes son diferentes, esas dos
+
+00:00:41.761 --> 00:00:43.540
+medias pueden ser distintas.
+
+00:00:46.540 --> 00:00:51.224
+Para Andesita, multiplica cada ley por su tonelaje. Suma esos productos y
+
+00:00:51.224 --> 00:00:56.298
+divide entre mil toneladas. La media simple es cero punto cinco y la
+
+00:00:56.298 --> 00:00:58.640
+ponderada cero punto seis por ciento.
+
+00:01:01.640 --> 00:01:06.560
+En el conjunto completo hay tres mil toneladas y diecinueve toneladas de
+
+00:01:06.560 --> 00:01:11.890
+cobre contenido. La ley ponderada es cero punto seis tres tres tres por
+
+00:01:11.890 --> 00:01:15.170
+ciento. Exporta el resumen y ábrelo en Excel.
+
+00:01:18.170 --> 00:01:24.401
+El archivo de desafío contiene un vacío, una ley negativa y un código
+
+00:01:24.401 --> 00:01:29.194
+repetido. Identifícalos sin borrar filas. Documenta cada incidencia antes de
+
+00:01:29.194 --> 00:01:31.591
+calcular o corregir cualquier dato.
