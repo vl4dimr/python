@@ -4,24 +4,27 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Python práctico · Geología y Metalurgia · UNA Puno</title>
-<meta name="description" content="Taller de Python desde cero para Geología y Procesos Metalúrgicos. Python que se ejecuta en el navegador, simuladores, retos con corrección inmediata y una guía para trabajar con IA.">
-<meta name="theme-color" content="#0b2545">
-<meta property="og:title" content="Python práctico · Geología y Metalurgia">
-<meta property="og:description" content="Cinco sesiones interactivas, del 14 al 18 de diciembre de 2026. Python en el navegador, simuladores y retos.">
-<meta property="og:image" content="assets/poster_00.png">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f4c542'/%3E%3Ctext x='32' y='43' font-family='Consolas,monospace' font-size='30' font-weight='700' text-anchor='middle' fill='%2314243b'%3EPy%3C/text%3E%3C/svg%3E">
+<meta name="description" content="Taller de Python desde cero para Geología y Procesos Metalúrgicos. Ingreso con código de acceso.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" type="image/svg+xml" href="assets/icono.svg">
 <script>try{var s=JSON.parse(localStorage.getItem('una-python-v2')||'{}');if(s.tema)document.documentElement.dataset.theme=s.tema;if(s.letra)document.documentElement.style.fontSize=(100*s.letra)+'%';}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
-<link rel="stylesheet" href="assets/estilos.css">
+<link rel="stylesheet" href="assets/estilos.css?v=5">
 </head>
-<body>
+<body class="cerrado">
 <a class="skip" href="#app">Saltar al contenido</a>
 <header class="top">
   <div class="wrap top-in">
-    <a class="brand" href="#/" aria-label="Python práctico, inicio"><span class="brand-m" aria-hidden="true">Py</span><span><b>Python práctico</b><small>Geología y Metalurgia · UNA Puno</small></span></a>
+    <a class="brand" href="#/" aria-label="Python práctico, inicio"><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5.5 40 14.75v18.5L24 42.5 8 33.25v-18.5z" fill="var(--cta)" stroke="var(--cta)" stroke-width="5" stroke-linejoin="round"/><path d="M16.5 17.5 24 24l-7.5 6.5M27 31h6.5" fill="none" stroke="var(--cta-ink)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="marca"><b>Python</b><span>práctico</span></span></a>
+    <div class="buscar" role="search">
+      <span class="lupa" aria-hidden="true"><svg viewBox="0 0 20 20" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="9" r="5.2"/><path d="M13 13l3.5 3.5"/></svg></span>
+      <input id="q" type="search" placeholder="¿Qué quieres aprender?" aria-label="Buscar en el taller" autocomplete="off" spellcheck="false">
+      <ul id="qr" hidden></ul>
+    </div>
     <nav class="nav" aria-label="Principal">
       <a href="#/" data-nav="inicio">Inicio</a>
       <a href="#/dia/1" data-nav="d1">Lunes</a>
@@ -40,18 +43,19 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <noscript><div class="wrap"><p style="padding:2rem 0">Esta página necesita JavaScript para funcionar. Actívalo en tu navegador o abre el curso en Google Colab.</p></div></noscript>
+  <noscript><div class="wrap"><p style="padding:2rem 0">Esta página necesita JavaScript para funcionar. Actívalo en tu navegador.</p></div></noscript>
 </main>
 <footer class="foot"><div class="wrap"><p>Python práctico para Geología y Procesos Metalúrgicos · Universidad Nacional del Altiplano, Puno · 14 al 18 de diciembre de 2026.</p><p>Los datos del taller son simulados con fines didácticos. Las leyes de corte y los resultados no indican rentabilidad ni describen una operación real. Las guías en video usan voz sintética.</p></div></footer>
 <div id="toast" role="status" aria-live="polite"></div>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/python/python.min.js"></script>
-<script defer src="assets/contenido.js"></script>
-<script defer src="assets/extra.js"></script>
-<script defer src="assets/archivos.js"></script>
-<script defer src="assets/python.js"></script>
-<script defer src="assets/base.js"></script>
-<script defer src="assets/widgets.js"></script>
-<script defer src="assets/app.js"></script>
+<script defer src="assets/contenido.js?v=5"></script>
+<script defer src="assets/extra.js?v=5"></script>
+<script defer src="assets/archivos.js?v=5"></script>
+<script defer src="assets/accesos.js?v=5"></script>
+<script defer src="assets/python.js?v=5"></script>
+<script defer src="assets/base.js?v=5"></script>
+<script defer src="assets/widgets.js?v=5"></script>
+<script defer src="assets/app.js?v=5"></script>
 </body>
 </html>

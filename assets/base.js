@@ -9,7 +9,7 @@
   const num = s => { const v = parseFloat(String(s).trim().replace(/\s/g, '').replace(',', '.')); return Number.isFinite(v) ? v : NaN; };
   const fmt = (v, d) => Number(v).toLocaleString('es-PE', { minimumFractionDigits: d || 0, maximumFractionDigits: d == null ? 2 : d }).replace(/ /g, ' ');
 
-  const VACIO = { hecho: {}, tutor: {}, codigo: {}, prep: {}, ficha: {}, rubrica: {}, lista: {}, quiz: {}, letra: 1, tema: '' };
+  const VACIO = { hecho: {}, tutor: {}, codigo: {}, prep: {}, ficha: {}, rubrica: {}, lista: {}, quiz: {}, acceso: {}, letra: 1, tema: '' };
   let S = Object.assign({}, VACIO), guarda = true;
   try { const g = JSON.parse(localStorage.getItem(CLAVE) || '{}'); S = Object.assign({}, VACIO, g); for (const k in VACIO) if (typeof VACIO[k] === 'object' && (typeof S[k] !== 'object' || !S[k])) S[k] = {}; } catch (e) { guarda = false; }
   function persiste() { try { localStorage.setItem(CLAVE, JSON.stringify(S)); } catch (e) { guarda = false; } }
