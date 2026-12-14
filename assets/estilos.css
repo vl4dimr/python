@@ -56,7 +56,7 @@ img, svg, video { max-width: 100%; }
 .note { background: var(--warn-soft); border-radius: 10px; padding: .7rem .9rem; font-size: .95rem; }
 .bad { color: var(--bad); font-weight: 700; }
 .sub { margin-top: 2.5rem; font-size: 1.4rem; }
-.row { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.row { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; } .row.top { margin-top: 1.25rem; }
 .sec { margin-block: 3.25rem; }
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; } .two.top { margin-top: 1.75rem; }
 .two > *, .sim > *, .video-grid > *, .armador > *, .anat > *, .ficha-grid > * { min-width: 0; }

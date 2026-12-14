@@ -147,7 +147,8 @@
   function est1(d, root) {
     const v = C.videos.find(x => x.id === d.video), id = 'd' + d.n + '-video';
     root.innerHTML = '<h2>Mira la guía de hoy</h2><p class="lead">' + esc(v.title) + '. Son pocos minutos: pausa cuando el video lo pida y haz la tarea.</p>' + videoHTML(v, hecho(id)) +
-      '<div class="two top"><section class="panel"><h3>Al terminar la sesión podrás</h3><p>' + esc(d.goal) + '</p></section><section class="panel"><h3>Lo que vas a guardar</h3><p>' + esc(d.evidence) + '</p></section></div>';
+      '<div class="two top"><section class="panel"><h3>Al terminar la sesión podrás</h3><p>' + esc(d.goal) + '</p></section><section class="panel"><h3>Lo que vas a guardar</h3><p>' + esc(d.evidence) + '</p></section></div>' +
+      '<div class="row top"><a class="btn ghost" href="cuadernos/' + d.notebook + '" download>' + ICON.down2 + ' Descargar cuaderno</a><a class="btn ghost" href="' + d.colabUrl + '" target="_blank" rel="noopener">Abrir en Colab ' + ICON.ext + '</a></div>';
     bindVideo(root, id);
   }
 
@@ -162,7 +163,7 @@
   function est3(d, root) {
     const n = d.n, celdas = X.celdas[n];
     root.innerHTML = '<h2>Programa: Python en vivo</h2><p class="lead">Estas celdas se ejecutan aquí mismo, en tu navegador. Ve en orden: las variables se conservan de una celda a la siguiente, igual que en Colab.</p>' +
-      '<div class="pybar"><span class="chip" id="pychip"></span><button type="button" class="btn ghost sm" id="pyreset">Reiniciar Python</button><a class="btn ghost sm" href="' + d.colabUrl + '" target="_blank" rel="noopener">Abrir en Colab ' + ICON.ext + '</a><a class="btn ghost sm" href="cuadernos/' + d.notebook + '" download>' + ICON.down2 + ' Cuaderno .ipynb</a></div>' +
+      '<div class="pybar"><span class="chip" id="pychip"></span><button type="button" class="btn ghost sm" id="pyreset">Reiniciar Python</button><a class="btn ghost sm" href="' + d.colabUrl + '" target="_blank" rel="noopener">Abrir en Colab ' + ICON.ext + '</a><a class="btn ghost sm" href="cuadernos/' + d.notebook + '" download>' + ICON.down2 + ' Descargar cuaderno</a></div>' +
       celdas.map((c, i) => W.celdaHTML(c, i)).join('') +
       '<details class="colab"><summary>La misma sesión, paso a paso, en Google Colab</summary><ol class="pasos">' + d.steps.map(p => '<li><h4>' + esc(p.title) + '</h4><p>' + esc(p.text) + '</p>' + (p.code ? bloque(p.code, ' data-msg="Código copiado. En Colab, pégalo en una celda con Ctrl+V."') : '') + '<p class="chk"><b>Comprueba:</b> ' + esc(p.check) + '</p></li>').join('') + '</ol></details>';
     celdas.forEach(c => W.bindCelda(c, $('#' + c.id, root), n));
