@@ -306,6 +306,7 @@ window.CURSO_EXTRA = {
   ],
 
   glosario: [
+    ['Cu', 'El símbolo químico del cobre. Ley de Cu quiere decir ley de cobre, y 12 t de Cu son 12 toneladas de cobre.'],
     ['Celda', 'Un recuadro del cuaderno. Las de código se ejecutan; las de texto explican.'],
     ['Ejecutar', 'Pedir a Python que realice las instrucciones de una celda. En Colab: el triángulo o Mayús + Intro.'],
     ['Salida', 'Lo que aparece debajo de la celda después de ejecutarla.'],
