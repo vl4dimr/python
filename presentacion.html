@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Presentación del docente · Python práctico</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700&display=swap">
+<style>
+:root { --bg: #f5f7f9; --paper: #fff; --ink: #13161c; --ink2: #4d5563; --line: #e2e6eb; --cta: #0ae98a; --cta-ink: #04231a; --acc: #067a4f; --soft: #e2f9ed; --live: #d81f45; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body { font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif; background: var(--bg); color: var(--ink); overflow: hidden; -webkit-font-smoothing: antialiased; }
+.s { position: fixed; inset: 0; display: none; flex-direction: column; gap: 1.8em; padding: 2.6em 5em 2.4em; font-size: min(1.25vw, 2.22vh); background: radial-gradient(60em 30em at 88% -8%, #d9fbe9 0, transparent 70%), var(--bg); }
+.s.on { display: flex; }
+.top { display: flex; align-items: center; justify-content: space-between; }
+.brand { display: flex; align-items: center; gap: .6em; font-size: 1.35em; font-weight: 800; } .brand span { font-weight: 500; color: var(--ink2); } .brand svg { width: 2em; height: 2em; }
+.pag { color: var(--ink2); font-weight: 600; font-size: .95em; }
+.over { font-size: .95em; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--acc); }
+h1 { font-size: 3em; line-height: 1.05; letter-spacing: -.025em; font-weight: 800; margin: .25em 0 .3em; text-wrap: balance; }
+.lead { font-size: 1.3em; color: var(--ink2); line-height: 1.4; }
+.ik { width: 1em; height: 1em; flex: none; }
+
+/* 1: docente */
+.doc { flex: 1; display: flex; flex-direction: column; justify-content: center; min-height: 0; } .doc h1 { font-size: 4.2em; } .doc .lead { font-size: 1.5em; }
+.datos { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .9em; margin-top: 2.2em; }
+.datos li { display: flex; align-items: center; gap: .9em; background: var(--paper); border: 1px solid var(--line); border-radius: 1em; padding: 1.1em 1.1em; min-width: 0; }
+.datos .i { width: 2.7em; height: 2.7em; border-radius: .8em; background: var(--soft); color: var(--acc); display: grid; place-items: center; flex: none; } .datos .i .ik { font-size: 1.45em; }
+.datos b { display: block; font-size: 1.12em; line-height: 1.25; } .datos small { display: block; color: var(--ink2); font-size: .92em; margin-top: .1em; }
+.ids { display: flex; flex-wrap: wrap; gap: .6em 1.6em; color: var(--ink2); font-size: 1.05em; margin-top: 1.8em; } .ids b { font-family: "JetBrains Mono", Consolas, monospace; color: var(--ink); font-weight: 600; }
+
+/* 2: la semana */
+.sem { flex: 1; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 3.5em; align-items: center; min-height: 0; }
+.dias { list-style: none; display: grid; gap: .5em; margin-top: 1.3em; }
+.dias li { display: flex; align-items: center; gap: 1em; background: var(--paper); border: 1px solid var(--line); border-radius: 1em; padding: .55em 1.1em; font-size: 1.15em; }
+.dias .d { width: 6.4em; flex: none; font-weight: 800; } .dias .d small { display: block; font-weight: 500; color: var(--ink2); font-size: .78em; }
+.dias .t { flex: 1; min-width: 0; font-weight: 600; }
+.dias li.hoy { border-color: var(--ink); background: var(--ink); color: #fff; } .dias li.hoy .d small { color: #c9d0da; }
+.hoy-b { background: var(--live); color: #fff; border-radius: 99em; padding: .15em .7em; font-size: .72em; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
+.como { background: var(--paper); border: 1px solid var(--line); border-radius: 1.5em; padding: 1.8em; }
+.como h2 { font-size: 1.5em; letter-spacing: -.01em; margin-bottom: .9em; }
+.como ul { list-style: none; display: grid; gap: 1em; } .como li { display: flex; gap: .8em; align-items: flex-start; font-size: 1.15em; line-height: 1.35; } .como li .ik { font-size: 1.3em; color: var(--acc); margin-top: .08em; }
+.entra { margin-top: 1.5em; background: var(--cta); color: var(--cta-ink); border-radius: 1.1em; padding: 1em 1.2em; } .entra small { display: block; font-weight: 600; font-size: .95em; } .entra b { display: block; font-family: "JetBrains Mono", Consolas, monospace; font-size: 1.7em; letter-spacing: -.01em; margin-top: .1em; }
+.datos a { color: var(--acc); text-decoration: none; font-weight: 600; overflow-wrap: anywhere; } .datos a:hover { text-decoration: underline; } .con .datos small { font-size: 1em; margin-top: .2em; }
+.ayuda { position: fixed; right: 1.4em; bottom: 1em; font-size: min(.85vw, 1.5vh); color: var(--ink2); opacity: .7; }
+</style>
+</head>
+<body>
+
+<section class="s on">
+  <div class="top"><div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5.5 40 14.75v18.5L24 42.5 8 33.25v-18.5z" fill="#0ae98a" stroke="#0ae98a" stroke-width="5" stroke-linejoin="round"/><path d="M16.5 17.5 24 24l-7.5 6.5M27 31h6.5" fill="none" stroke="#04231a" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Python <span>práctico</span></div><div class="pag">Geología y Procesos Metalúrgicos · UNA Puno</div></div>
+  <div class="doc">
+    <div>
+      <p class="over">Tu docente en este taller</p>
+      <h1>Milton Vladimir Mamani Calisaya</h1>
+      <p class="lead">Docente e investigador de la Universidad Nacional del Altiplano, Puno.</p>
+      <ul class="datos">
+        <li><span class="i"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg></span><div><b>Doctorado en Ciencias de la Computación</b></div></li>
+        <li><span class="i"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg></span><div><b>Maestría en Informática</b></div></li>
+        <li><span class="i"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg></span><div><b>Ingeniero Estadístico e Informático</b><small>Universidad Nacional del Altiplano</small></div></li>
+        <li><span class="i"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg></span><div><b>Docente en el Instituto de Informática</b><small>Universidad Nacional del Altiplano</small></div></li>
+        <li><span class="i"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"/><circle cx="12" cy="8" r="6"/></svg></span><div><b>Investigador RENACYT</b><small>Nivel VI · registro P0058550</small></div></li>
+        <li><span class="i"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v8l3-3 3 3V2"/><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/></svg></span><div><b>Especialista en repositorios institucionales</b></div></li>
+              </ul>
+      <p class="ids"><span>ORCID <b>0000-0002-0676-0989</b></span><span>Scopus <b>60682975000</b></span><span>Web of Science <b>JDW-4341-2023</b></span></p>
+    </div>
+  </div>
+</section>
+
+<section class="s">
+  <div class="top"><div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5.5 40 14.75v18.5L24 42.5 8 33.25v-18.5z" fill="#0ae98a" stroke="#0ae98a" stroke-width="5" stroke-linejoin="round"/><path d="M16.5 17.5 24 24l-7.5 6.5M27 31h6.5" fill="none" stroke="#04231a" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Python <span>práctico</span></div><div class="pag">14 al 18 de diciembre de 2026 · 3:00 a 5:00 p. m.</div></div>
+  <div class="sem">
+    <div>
+      <p class="over">Lo que haremos esta semana</p>
+      <h1>Cinco tardes, de cero a tu primer análisis</h1>
+      <ol class="dias">
+        <li class="hoy"><span class="d">Lunes <small>14 de diciembre</small></span><span class="t">Mi primer cálculo en Python</span><span class="hoy-b">Hoy</span></li>
+        <li><span class="d">Martes <small>15 de diciembre</small></span><span class="t">Pedir ayuda a la IA y revisar su respuesta</span></li>
+        <li><span class="d">Miércoles <small>16 de diciembre</small></span><span class="t">De Excel a una tabla comprobable</span></li>
+        <li><span class="d">Jueves <small>17 de diciembre</small></span><span class="t">Gráficos que ayudan a explicar</span></li>
+        <li><span class="d">Viernes <small>18 de diciembre</small></span><span class="t">Mi primer análisis completo</span></li>
+      </ol>
+    </div>
+    <div class="como">
+      <h2>Cómo vamos a trabajar</h2>
+      <ul>
+        <li><svg class="ik" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg><span>Yo lo hago primero en la pantalla y luego lo repites en tu laptop.</span></li>
+        <li><svg class="ik" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><span>La página te corrige al instante. Equivocarse aquí no rompe nada.</span></li>
+        <li><svg class="ik" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/></svg><span>La IA propone y tú verificas con un cálculo a mano.</span></li>
+      </ul>
+      <div class="entra"><small>Entra ahora con el código de tu tarjeta</small><b>vl4dimr.github.io/python</b></div>
+    </div>
+  </div>
+</section>
+
+<section class="s">
+  <div class="top"><div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5.5 40 14.75v18.5L24 42.5 8 33.25v-18.5z" fill="#0ae98a" stroke="#0ae98a" stroke-width="5" stroke-linejoin="round"/><path d="M16.5 17.5 24 24l-7.5 6.5M27 31h6.5" fill="none" stroke="#04231a" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Python <span>práctico</span></div><div class="pag">Geología y Procesos Metalúrgicos · UNA Puno</div></div>
+  <div class="doc con">
+    <p class="over">Contacto</p>
+    <h1>Sigamos en contacto</h1>
+    <p class="lead">Milton Vladimir Mamani Calisaya · Instituto de Informática, Universidad Nacional del Altiplano, Puno.</p>
+    <ul class="datos">
+      <li><span class="i"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg></span><div><b>Instituto de Informática</b><small>Universidad Nacional del Altiplano, Puno</small></div></li>
+      <li><span class="i"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="9" y2="9"/><line x1="4" x2="20" y1="15" y2="15"/><line x1="10" x2="8" y1="3" y2="21"/><line x1="16" x2="14" y1="3" y2="21"/></svg></span><div><b>ORCID</b><small><a href="https://orcid.org/0000-0002-0676-0989" target="_blank" rel="noopener">orcid.org/0000-0002-0676-0989</a></small></div></li>
+      <li><span class="i"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><div><b>CTI Vitae · CONCYTEC</b><small><a href="https://ctivitae.concytec.gob.pe/appDirectorioCTI/VerDatosInvestigador.do?id_investigador=0058550" target="_blank" rel="noopener">Ficha del investigador 0058550</a></small></div></li>
+      <li><span class="i"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"/><circle cx="12" cy="8" r="6"/></svg></span><div><b>RENACYT</b><small><a href="https://servicio-renacyt.concytec.gob.pe/ficha-renacyt/?idInvestigador=58550" target="_blank" rel="noopener">Registro P0058550</a></small></div></li>
+      <li><span class="i"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span><div><b>GitHub</b><small><a href="https://github.com/vl4dimr" target="_blank" rel="noopener">github.com/vl4dimr</a></small></div></li>
+      <li><span class="i"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg></span><div><b>Sitio del taller</b><small><a href="https://vl4dimr.github.io/python/">vl4dimr.github.io/python</a></small></div></li>
+    </ul>
+  </div>
+</section>
+
+<p class="ayuda">Flechas o clic para cambiar · F11 pantalla completa</p>
+<script>
+(function () {
+  var s = document.querySelectorAll('.s'), i = 0;
+  function ve(n) { i = Math.max(0, Math.min(s.length - 1, n)); for (var k = 0; k < s.length; k++) s[k].classList.toggle('on', k === i); }
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ' || e.key === 'Enter') { e.preventDefault(); ve(i + 1); }
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp' || e.key === 'Backspace') { e.preventDefault(); ve(i - 1); }
+    if (e.key === 'Home') ve(0); if (e.key === 'End') ve(s.length - 1);
+  });
+  document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('a')) return; ve(e.clientX < window.innerWidth * 0.25 ? i - 1 : i + 1 > s.length - 1 ? 0 : i + 1); });
+})();
+</script>
+</body>
+</html>
