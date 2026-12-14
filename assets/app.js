@@ -64,7 +64,10 @@
     DICT.forEach(([a, b]) => { t = t.replace(a, b); });
     return t;
   }
-  function videoBox(v) { return '<div class="video-box"><video controls playsinline preload="metadata" poster="assets/poster_' + v.id + '.png"><source src="videos/' + v.file + '" type="video/webm"><track kind="captions" srclang="es" label="Español" src="videos/' + v.id + '.vtt" default>Tu navegador no reproduce este video. Lee la transcripción.</video></div>'; }
+  function videoBox(v) { // MP4 primero (lo reproduce cualquier navegador) y WebM de respaldo; los subtítulos van dentro del video
+    const b = 'videos/' + v.file.replace(/\.webm$/, '');
+    return '<div class="video-box"><video controls playsinline preload="metadata" poster="assets/poster_' + v.id + '.png?v=6"><source src="' + b + '.mp4?v=6" type="video/mp4"><source src="' + b + '.webm?v=6" type="video/webm">Tu navegador no reproduce este video. Lee la transcripción.</video></div>';
+  }
   function videoHTML(v, visto) {
     return '<div class="video-grid">' + videoBox(v) +
       '<aside class="video-side"><p class="over">Mientras miras</p><p class="task">' + esc(v.task) + '</p>' +
