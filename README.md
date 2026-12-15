@@ -1,4 +1,4 @@
-# Python práctico · Geología y Procesos Metalúrgicos
+# Python práctico · Geología
 
 Sitio del taller de Python desde cero, del 14 al 18 de diciembre de 2026 (UNA Puno).
 

@@ -150,7 +150,7 @@ main { min-height: 70vh; } main:focus, main:focus-visible { outline: none; }
 
 /* simuladores */
 .sim { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 1.75rem; align-items: start; background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 1.4rem; }
-.sim-view { display: grid; gap: .8rem; } .sim-view .cap { margin: 0; }
+.sim-view { display: grid; grid-template-columns: minmax(0, 1fr); gap: .8rem; } .sim-view .cap { margin: 0; }
 .formula { font-family: var(--mono); font-size: 1.05rem; background: var(--code-bg); border-radius: 8px; padding: .6rem .9rem; margin: 0; overflow-x: auto; }
 .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(125px, 1fr)); gap: .6rem; margin-bottom: .75rem; }
 .kpis > div { border: 1px solid var(--line); border-radius: 10px; padding: .65rem .85rem; background: var(--bg); }
@@ -368,7 +368,7 @@ input.codigo { font-family: var(--mono); font-size: 2rem; letter-spacing: .22em;
 
 /* ---------- iconos (Lucide) y logotipos de las herramientas ---------- */
 .ik { width: 1em; height: 1em; flex: none; vertical-align: -.14em; }
-.hi { display: flex; align-items: center; gap: .7rem; } .hi > span:last-child { min-width: 0; }
+h2.hi { display: flex; align-items: center; gap: .7rem; } h2.hi > span:last-child { min-width: 0; }
 .hi-i { width: 2.5rem; height: 2.5rem; border-radius: 12px; background: var(--blue-soft); color: var(--blue); display: grid; place-items: center; flex: none; font-size: 1.3rem; }
 .hi3 { display: flex; align-items: center; gap: .5rem; } .hi3 > .ik { color: var(--blue); font-size: 1.1em; } .hi3 > span { min-width: 0; }
 .lg { width: 1.15em; height: 1.15em; flex: none; display: block; }

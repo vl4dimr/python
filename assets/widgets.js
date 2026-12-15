@@ -132,7 +132,7 @@
     }
   };
 
-  /* Jueves: histograma y recuperación */
+  /* Jueves: histograma y perfil de un sondaje */
   function histo(datos, bins) { // misma regla que numpy.histogram
     const a = Math.min(...datos), b = Math.max(...datos), paso = (b - a) / bins, bordes = []; for (let i = 0; i < bins; i++) bordes.push(a + i * paso); bordes.push(b);
     const cuenta = new Array(bins).fill(0);
@@ -144,9 +144,9 @@
     html() {
       return '<div class="sim"><div class="sim-ctl"><div class="field"><label for="s4b">Intervalos (bins): <b id="s4bv">5</b></label><input type="range" id="s4b" min="2" max="10" step="1" value="5"></div><div class="kpis" id="s4k"></div><p class="note">Al cambiar bins cambia cómo se agrupan las muestras, no cuántas hay.</p></div>' +
         '<div class="sim-view"><svg id="s4h" class="chart" viewBox="0 0 640 320" role="img" aria-label="Histograma de las 12 leyes"></svg><p class="cap">Histograma de las 12 leyes simuladas. Es el mismo cálculo que hace plt.hist.</p></div></div>' +
-        '<h3 class="sub">Curva de recuperación y balance</h3><div class="sim"><div class="sim-ctl"><div class="field"><label for="s4t">Tiempo de la prueba: <b id="s4tv">30 min</b></label><input type="range" id="s4t" min="0" max="6" step="1" value="4" list="s4tl"><datalist id="s4tl">' + C.recovery.map((r, i) => '<option value="' + i + '"></option>').join('') + '</datalist></div>' +
-        '<div class="kpis" id="s4r"></div><div class="balance" id="s4bal"></div><p class="note">La recuperación se aplica a las 12 t de Cu contenido. El control salta solo entre los siete tiempos medidos: entre ellos no hay dato.</p></div>' +
-        '<div class="sim-view"><svg id="s4c" class="chart" viewBox="0 0 640 330" role="img" aria-label="Curva de recuperación de cobre en el tiempo"></svg><p class="cap">Recuperación acumulada de una prueba simulada. No se extrapola más allá de 60 min.</p></div></div>';
+        '<h3 class="sub">Perfil del sondaje y ley de corte</h3><div class="sim"><div class="sim-ctl"><div class="field"><label for="s4t">Ley de corte: <b id="s4tv">0.50 %</b></label><input type="range" id="s4t" min="0.1" max="1" step="0.1" value="0.5"></div>' +
+        '<div class="kpis" id="s4r"></div><div class="balance" id="s4bal"></div><p class="note">Cada tramo mide 10 m. La regla es ley ≥ corte: un tramo con la misma ley que el corte también cumple.</p></div>' +
+        '<div class="sim-view"><svg id="s4c" class="chart" viewBox="0 0 640 330" role="img" aria-label="Perfil del sondaje: ley de cobre de cada tramo según la profundidad"></svg><p class="cap">Sondaje simulado de 70 m, en tramos de 10 m. La profundidad crece hacia abajo. El perfil no dice nada más allá de lo perforado.</p></div></div>';
     },
     bind(root, alUsar) {
       const leyes = C.samples.map(r => r[2]);
@@ -162,16 +162,18 @@
         $('#s4h', root).innerHTML = g;
       };
       const pC = () => {
-        const i = +$('#s4t', root).value, [t, r] = C.recovery[i], cu = 12 * r / 100;
-        $('#s4tv', root).textContent = t + ' min';
-        $('#s4r', root).innerHTML = '<div class="hi"><b>' + r + ' %</b><span>recuperación a ' + t + ' min</span></div><div><b>' + cu.toFixed(2) + ' t</b><span>Cu recuperado</span></div><div><b>' + (12 - cu).toFixed(2) + ' t</b><span>Cu no recuperado</span></div>';
-        $('#s4bal', root).innerHTML = '<div class="bal-a" style="width:' + r + '%">' + (r >= 18 ? cu.toFixed(2) + ' t' : '') + '</div><div class="bal-b" style="width:' + (100 - r) + '%">' + (100 - r >= 18 ? (12 - cu).toFixed(2) + ' t' : '') + '</div>';
-        const x0 = 60, y0 = 270, w = 550, h = 230, X = v => x0 + w * v / 60, Y = v => y0 - h * v / 100; let g = '';
-        for (let v = 0; v <= 100; v += 20) g += '<line x1="' + x0 + '" y1="' + Y(v) + '" x2="' + (x0 + w) + '" y2="' + Y(v) + '" class="grid"/><text x="' + (x0 - 8) + '" y="' + (Y(v) + 5) + '" class="ax" text-anchor="end">' + v + '</text>';
-        C.recovery.forEach(p => g += '<text x="' + X(p[0]) + '" y="' + (y0 + 18) + '" class="ax sm" text-anchor="middle">' + p[0] + '</text>');
-        g += '<polyline class="line" points="' + C.recovery.map(p => X(p[0]) + ',' + Y(p[1])).join(' ') + '"/>' + C.recovery.map(p => '<circle cx="' + X(p[0]) + '" cy="' + Y(p[1]) + '" r="5" class="dot"/>').join('');
-        g += '<line x1="' + X(t) + '" y1="' + y0 + '" x2="' + X(t) + '" y2="' + Y(r) + '" class="guide"/><line x1="' + x0 + '" y1="' + Y(r) + '" x2="' + X(t) + '" y2="' + Y(r) + '" class="guide"/><circle cx="' + X(t) + '" cy="' + Y(r) + '" r="10" class="dot-hi"/>';
-        g += '<text x="' + (x0 + w / 2) + '" y="' + (y0 + 44) + '" class="ax" text-anchor="middle">Tiempo (min)</text><text x="14" y="' + (y0 - h / 2) + '" class="ax" transform="rotate(-90 14 ' + (y0 - h / 2) + ')" text-anchor="middle">Recuperación de Cu (%)</text>';
+        const corte = Math.round(num($('#s4t', root).value) * 10), T = C.sondaje, cumple = r => Math.round(r[2] * 10) >= corte;
+        const sobre = T.filter(cumple), ms = sobre.reduce((a, r) => a + r[1] - r[0], 0), mt = T.reduce((a, r) => a + r[1] - r[0], 0), media = ms ? sobre.reduce((a, r) => a + r[2] * (r[1] - r[0]), 0) / ms : 0, pc = 100 * ms / mt;
+        $('#s4tv', root).textContent = (corte / 10).toFixed(2) + ' %';
+        $('#s4r', root).innerHTML = '<div class="hi"><b>' + ms + ' m</b><span>sobre el corte</span></div><div><b>' + (ms ? media.toFixed(2) + ' %' : 'sin tramos') + '</b><span>ley media sobre el corte</span></div><div><b>' + (mt - ms) + ' m</b><span>bajo el corte</span></div>';
+        $('#s4bal', root).innerHTML = (ms ? '<div class="bal-a" style="width:' + pc + '%">' + (pc >= 18 ? ms + ' m' : '') + '</div>' : '') + (mt - ms ? '<div class="bal-b" style="width:' + (100 - pc) + '%">' + (100 - pc >= 18 ? (mt - ms) + ' m' : '') + '</div>' : '');
+        const x0 = 70, y0 = 34, w = 500, h = 238, max = 1.2, X = v => x0 + w * v / max, Y = v => y0 + h * v / mt; let g = '';
+        for (let v = 0; v <= 12; v += 2) g += '<line x1="' + X(v / 10) + '" y1="' + y0 + '" x2="' + X(v / 10) + '" y2="' + (y0 + h) + '" class="grid"/><text x="' + X(v / 10) + '" y="' + (y0 + h + 18) + '" class="ax sm" text-anchor="middle">' + (v / 10).toFixed(1) + '</text>';
+        T.map(r => r[0]).concat(mt).forEach(m => { g += '<text x="' + (x0 - 8) + '" y="' + (Y(m) + 4) + '" class="ax sm" text-anchor="end">' + m + '</text>'; });
+        T.forEach(r => { g += '<rect x="' + x0 + '" y="' + (Y(r[0]) + 1.5) + '" width="' + (w * r[2] / max) + '" height="' + (Y(r[1]) - Y(r[0]) - 3) + '" rx="3" class="' + (cumple(r) ? 'bar-ok' : 'bar-no') + '"/><text x="632" y="' + ((Y(r[0]) + Y(r[1])) / 2 + 5) + '" class="val" text-anchor="end">' + r[2].toFixed(1) + ' %</text>'; });
+        const xc = X(corte / 10);
+        g += '<line x1="' + xc + '" y1="' + (y0 - 8) + '" x2="' + xc + '" y2="' + (y0 + h) + '" class="cut"/><text x="' + xc + '" y="' + (y0 - 14) + '" class="cut-t" text-anchor="middle">corte ' + (corte / 10).toFixed(2) + ' %</text>';
+        g += '<text x="' + (x0 + w / 2) + '" y="' + (y0 + h + 44) + '" class="ax" text-anchor="middle">Ley de Cu (%)</text><text x="16" y="' + (y0 + h / 2) + '" class="ax" transform="rotate(-90 16 ' + (y0 + h / 2) + ')" text-anchor="middle">Profundidad (m)</text>';
         $('#s4c', root).innerHTML = g;
       };
       $('#s4b', root).oninput = () => { pH(); alUsar(); }; $('#s4t', root).oninput = () => { pC(); alUsar(); };
@@ -181,19 +183,20 @@
 
   /* Viernes: planificador del proyecto */
   const RUTAS = {
-    geo: { n: 'Geología', p: '¿Cómo varía la ley de Cu entre tipos de roca?', d: 'muestras_geologia.xlsx, hoja Muestras. Ley de Cu en %, tonelaje seco en t. Datos simulados del curso.', c: 'Andesita: (0.2×100 + 0.4×200 + 0.6×300 + 0.8×400) / 1000 = 0.60 %' },
-    met: { n: 'Metalurgia', p: '¿Cómo cambia la recuperación de Cu durante la prueba?', d: 'recuperacion.csv. Tiempo en min y recuperación acumulada en %. Datos simulados del curso.', c: 'A 30 min: 12 t × 80 / 100 = 9.6 t recuperadas y 2.4 t no recuperadas.' },
+    geo: { n: 'Rocas', p: '¿Cómo varía la ley de Cu entre tipos de roca?', d: 'muestras_geologia.xlsx, hoja Muestras. Ley de Cu en %, tonelaje seco en t. Datos simulados del curso.', c: 'Andesita: (0.2×100 + 0.4×200 + 0.6×300 + 0.8×400) / 1000 = 0.60 %' },
+    son: { n: 'Sondaje', p: '¿Entre qué profundidades supera el sondaje la ley de corte?', d: 'sondaje.csv. Siete tramos de 10 m, con desde_m, hasta_m y ley de Cu en %. Datos simulados del curso.', c: 'Con corte de 0.5 %: 3 tramos × 10 m = 30 m sobre el corte, de 20 a 50 m. Ley media: (0.6 + 1.0 + 0.8) / 3 = 0.80 %.' },
     pro: { n: 'Archivo propio', p: '', d: '', c: '' }
   };
+  const VIEJAS = ['¿Cómo cambia la recuperación de Cu durante la prueba?', 'recuperacion.csv. Tiempo en min y recuperación acumulada en %. Datos simulados del curso.', 'A 30 min: 12 t × 80 / 100 = 9.6 t recuperadas y 2.4 t no recuperadas.']; // textos de la ruta anterior: se reemplazan al elegir otra
   const CAMPOS = [['nombre', 'Mi nombre', 1], ['pregunta', 'Mi pregunta de trabajo', 2], ['datos', 'Archivo, columnas y unidades', 2], ['comprobacion', 'Mi comprobación manual y su resultado', 2], ['c1', 'Conclusión 1', 2], ['c2', 'Conclusión 2', 2], ['c3', 'Conclusión 3', 2], ['limite', 'Una limitación de mis datos', 2]];
   function fichaTexto(f) {
-    return ['FICHA DE ENTREGA', 'Python práctico · Geología y Procesos Metalúrgicos · UNA Puno', '', 'Nombre: ' + (f.nombre || ''), 'Ruta: ' + ((RUTAS[f.ruta] || {}).n || ''), '', 'Pregunta de trabajo:', f.pregunta || '', '', 'Datos y unidades:', f.datos || '', '', 'Comprobación manual:', f.comprobacion || '', '', 'Conclusiones:', '1. ' + (f.c1 || ''), '2. ' + (f.c2 || ''), '3. ' + (f.c3 || ''), '', 'Limitación:', f.limite || '', '', 'Entregables: cuaderno .ipynb, tabla .xlsx, gráfico .png y esta ficha.', 'Uso de IA: declaro el uso de un asistente de IA y la verificación manual indicada arriba.'].join('\r\n');
+    return ['FICHA DE ENTREGA', 'Python práctico · Geología · UNA Puno', '', 'Nombre: ' + (f.nombre || ''), 'Ruta: ' + ((RUTAS[f.ruta] || {}).n || ''), '', 'Pregunta de trabajo:', f.pregunta || '', '', 'Datos y unidades:', f.datos || '', '', 'Comprobación manual:', f.comprobacion || '', '', 'Conclusiones:', '1. ' + (f.c1 || ''), '2. ' + (f.c2 || ''), '3. ' + (f.c3 || ''), '', 'Limitación:', f.limite || '', '', 'Entregables: cuaderno .ipynb, tabla .xlsx, gráfico .png y esta ficha.', 'Uso de IA: declaro el uso de un asistente de IA y la verificación manual indicada arriba.'].join('\r\n');
   }
   W.fichaTexto = fichaTexto;
   W.sim5 = {
     html() {
       const f = S().ficha;
-      return '<div class="rutas" role="radiogroup" aria-label="Ruta del proyecto">' + Object.keys(RUTAS).map(k => '<button type="button" class="ruta' + (f.ruta === k ? ' on' : '') + '" data-ruta="' + k + '" role="radio" aria-checked="' + (f.ruta === k) + '"><b>' + RUTAS[k].n + '</b><span>' + (k === 'geo' ? 'Leyes por tipo de roca, con el Excel del curso.' : k === 'met' ? 'Recuperación en el tiempo, con la prueba simulada.' : 'Un Excel tuyo, con autorización y sin datos confidenciales.') + '</span></button>').join('') + '</div>' +
+      return '<div class="rutas" role="radiogroup" aria-label="Ruta del proyecto">' + Object.keys(RUTAS).map(k => '<button type="button" class="ruta' + (f.ruta === k ? ' on' : '') + '" data-ruta="' + k + '" role="radio" aria-checked="' + (f.ruta === k) + '"><b>' + RUTAS[k].n + '</b><span>' + (k === 'geo' ? 'Leyes por tipo de roca, con el Excel del curso.' : k === 'son' ? 'Perfil de un sondaje, con los siete tramos simulados.' : 'Un Excel tuyo, con autorización y sin datos confidenciales.') + '</span></button>').join('') + '</div>' +
         '<div class="ficha-grid"><form class="ficha-form" id="s5f" autocomplete="off">' + CAMPOS.map(c => '<div class="field"><label for="s5-' + c[0] + '">' + c[1] + '</label>' + (c[2] === 1 ? '<input type="text" id="s5-' + c[0] + '" data-k="' + c[0] + '" value="' + esc(f[c[0]] || '') + '">' : '<textarea id="s5-' + c[0] + '" data-k="' + c[0] + '" rows="2">' + esc(f[c[0]] || '') + '</textarea>') + '</div>').join('') + '</form>' +
         '<aside class="ficha-vista"><p class="over">Así queda tu ficha</p><pre id="s5v"></pre><div class="medidor"><div id="s5m"></div></div><p class="cap" id="s5c"></p><div class="row"><button type="button" class="btn" id="s5d">' + ICON.down2 + ' Descargar ficha</button><button type="button" class="btn ghost" id="s5cp">' + ICON.copy + ' Copiar</button></div></aside></div>';
     },
@@ -207,7 +210,7 @@
         if ((f.pregunta || '').trim() && (f.comprobacion || '').trim()) alUsar();
       };
       $$('[data-ruta]', root).forEach(b => b.onclick = () => { const k = b.dataset.ruta, r = RUTAS[k]; f.ruta = k;
-        if (k !== 'pro') { [['pregunta', r.p], ['datos', r.d], ['comprobacion', r.c]].forEach(([c, v]) => { if (!(f[c] || '').trim() || Object.values(RUTAS).some(o => o.p === f[c] || o.d === f[c] || o.c === f[c])) { f[c] = v; $('#s5-' + c, root).value = v; } }); }
+        if (k !== 'pro') { [['pregunta', r.p], ['datos', r.d], ['comprobacion', r.c]].forEach(([c, v]) => { if (!(f[c] || '').trim() || Object.values(RUTAS).some(o => o.p === f[c] || o.d === f[c] || o.c === f[c]) || VIEJAS.includes(f[c])) { f[c] = v; $('#s5-' + c, root).value = v; } }); }
         $$('[data-ruta]', root).forEach(o => { o.classList.toggle('on', o === b); o.setAttribute('aria-checked', o === b); }); persiste(); pinta(); });
       $$('[data-k]', root).forEach(i => i.oninput = () => { f[i.dataset.k] = i.value; persiste(); pinta(); });
       $('#s5d', root).onclick = () => descarga('ficha_de_entrega.txt', fichaTexto(f));

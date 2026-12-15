@@ -108,39 +108,39 @@ window.CURSO_EXTRA = {
         codigo: 'import matplotlib.pyplot as plt\nleyes = [0.2, 0.4, 0.6, 0.8, 0.5, 0.7, 0.9, 1.1, 0.1, 0.3, 0.5, 0.7]\nplt.hist(leyes, bins=5, edgecolor="white")\nplt.xlabel("Ley de Cu (%)")\nplt.ylabel("Número de muestras")\nplt.title("Leyes de 12 muestras simuladas")\nplt.tight_layout()\nplt.savefig("histograma.png", dpi=160)\nplt.show()',
         espera: [],
         debe: 'Un histograma con el eje horizontal en % de Cu y el vertical en número de muestras. Las barras suman 12.' },
-      { id: 'd4c2', titulo: 'Traza la curva de recuperación', figuras: 1,
-        texto: 'Tiempo en minutos y recuperación acumulada en porcentaje, de una misma prueba simulada.',
-        codigo: 'tiempo = [0, 5, 10, 20, 30, 45, 60]\nrecuperacion = [0, 35, 55, 72, 80, 84, 86]\nplt.plot(tiempo, recuperacion, marker="o")\nplt.xlabel("Tiempo (min)")\nplt.ylabel("Recuperación de Cu (%)")\nplt.ylim(0, 100)\nplt.grid(alpha=0.3)\nplt.tight_layout()\nplt.savefig("recuperacion.png", dpi=160)\nplt.show()',
+      { id: 'd4g2', titulo: 'Traza el perfil de un sondaje', figuras: 1,
+        texto: 'Cada barra es un tramo de 10 m de un sondaje simulado. La profundidad va en el eje vertical y crece hacia abajo, como en el terreno. La línea punteada es el corte de 0.5 %.',
+        codigo: 'desde_m = [0, 10, 20, 30, 40, 50, 60]\nley_cu_pct = [0.1, 0.3, 0.6, 1.0, 0.8, 0.4, 0.3]\nplt.barh(desde_m, ley_cu_pct, height=10, align="edge", edgecolor="white")\nplt.axvline(0.5, color="black", linestyle="--")\nplt.gca().invert_yaxis()\nplt.xlabel("Ley de Cu (%)")\nplt.ylabel("Profundidad (m)")\nplt.title("Sondaje simulado: ley por tramo de 10 m")\nplt.tight_layout()\nplt.savefig("perfil_sondaje.png", dpi=160)\nplt.show()',
         espera: [],
-        debe: 'Una curva con siete puntos. A 30 min se lee 80 %; a 60 min, 86 %.' },
-      { id: 'd4c3', titulo: 'Comprueba el balance',
-        texto: 'La recuperación se aplica al cobre contenido, no al tonelaje total. Lo recuperado más lo no recuperado debe volver a dar 12 t.',
-        codigo: 'cobre_contenido_t = 12\nrecuperacion_pct = 80\nrecuperado_t = cobre_contenido_t * recuperacion_pct / 100\nno_recuperado_t = cobre_contenido_t - recuperado_t\nprint(f"Recuperado: {recuperado_t:.2f} t")\nprint(f"No recuperado: {no_recuperado_t:.2f} t")\nprint(f"Suma: {recuperado_t + no_recuperado_t:.2f} t")',
-        espera: ['Recuperado: 9\\.60 t', 'No recuperado: 2\\.40 t', 'Suma: 12\\.00 t'],
-        debe: 'Recuperado: 9.60 t, No recuperado: 2.40 t y Suma: 12.00 t.' },
-      { id: 'd4c4', titulo: 'Reto: lee la curva a 60 minutos', reto: true,
-        texto: 'A 60 min la curva marca 86 %. Cambia solo la recuperación y predice el cobre recuperado antes de ejecutar.',
-        prediccion: { etiqueta: 'Mi predicción de cobre recuperado (t)', valor: 10.32 },
-        codigo: 'cobre_contenido_t = 12\nrecuperacion_pct = 80\nrecuperado_t = cobre_contenido_t * recuperacion_pct / 100\nno_recuperado_t = cobre_contenido_t - recuperado_t\nprint(f"Recuperado: {recuperado_t:.2f} t")\nprint(f"No recuperado: {no_recuperado_t:.2f} t")',
-        espera: ['Recuperado: 10\\.32 t', 'No recuperado: 1\\.68 t'],
-        debe: 'Recuperado: 10.32 t y No recuperado: 1.68 t.' }
+        debe: 'Siete barras horizontales, con 0 m arriba y 70 m abajo. Tres barras pasan la línea de corte: los tramos de 20 a 50 m.' },
+      { id: 'd4g3', titulo: 'Comprueba el tramo sobre el corte',
+        texto: 'La segunda línea se lee casi como una frase: toma cada ley de la lista si cumple ley >= corte. Los metros sobre el corte más los metros bajo el corte deben volver a dar los 70 m perforados.',
+        codigo: 'corte_pct = 0.5\nsobre = [ley for ley in ley_cu_pct if ley >= corte_pct]\nmetros_sobre = 10 * len(sobre)\nmetros_bajo = 10 * len(ley_cu_pct) - metros_sobre\nprint(f"Sobre el corte: {metros_sobre} m")\nprint(f"Bajo el corte: {metros_bajo} m")\nprint(f"Suma: {metros_sobre + metros_bajo} m")\nprint(f"Ley media sobre el corte: {sum(sobre) / len(sobre):.2f} %")',
+        espera: ['Sobre el corte: 30 m', 'Bajo el corte: 40 m', 'Suma: 70 m', 'Ley media sobre el corte: 0\\.80 %'],
+        debe: 'Sobre el corte: 30 m, Bajo el corte: 40 m, Suma: 70 m y Ley media sobre el corte: 0.80 %.' },
+      { id: 'd4g4', titulo: 'Reto: baja el corte a 0.4 %', reto: true,
+        texto: 'Mira el perfil: con un corte de 0.4 % entra un tramo más. Cambia solo el corte y predice los metros sobre el corte antes de ejecutar.',
+        prediccion: { etiqueta: 'Mi predicción de metros sobre el corte (m)', valor: 40 },
+        codigo: 'corte_pct = 0.5\nsobre = [ley for ley in ley_cu_pct if ley >= corte_pct]\nmetros_sobre = 10 * len(sobre)\nmetros_bajo = 10 * len(ley_cu_pct) - metros_sobre\nprint(f"Sobre el corte: {metros_sobre} m")\nprint(f"Bajo el corte: {metros_bajo} m")\nprint(f"Ley media sobre el corte: {sum(sobre) / len(sobre):.2f} %")',
+        espera: ['Sobre el corte: 40 m', 'Bajo el corte: 30 m', 'Ley media sobre el corte: 0\\.70 %'],
+        debe: 'Sobre el corte: 40 m, Bajo el corte: 30 m y Ley media sobre el corte: 0.70 %. El tramo de 0.4 % entra porque la regla es >=.' }
     ],
     5: [
-      { id: 'd5c1', titulo: 'Tu ficha de trabajo',
+      { id: 'd5g1', titulo: 'Tu ficha de trabajo',
         texto: 'Escribe tu nombre y tu pregunta. Estas variables documentan el análisis para quien lo lea después.',
-        codigo: 'nombre = "Escribe tu nombre"\nruta_proyecto = "Geología"\npregunta = "¿Cómo varía la ley de Cu entre tipos de roca?"\norigen = "Datos simulados del curso"\nunidades = "Ley de Cu en %, tonelaje seco en t"\nprint(nombre, ruta_proyecto, pregunta, origen, unidades, sep="\\n")',
+        codigo: 'nombre = "Escribe tu nombre"\nruta_proyecto = "Rocas"\npregunta = "¿Cómo varía la ley de Cu entre tipos de roca?"\norigen = "Datos simulados del curso"\nunidades = "Ley de Cu en %, tonelaje seco en t"\nprint(nombre, ruta_proyecto, pregunta, origen, unidades, sep="\\n")',
         espera: [], minSalida: 5,
         debe: 'Cinco líneas: tu nombre, la ruta, la pregunta, el origen y las unidades.' },
-      { id: 'd5c2', titulo: 'Ruta Geología: tabla y gráfico por roca', pesado: 'pandas y matplotlib', figuras: 1,
+      { id: 'd5g2', titulo: 'Ruta Rocas: tabla y gráfico por roca', pesado: 'pandas y matplotlib', figuras: 1,
         texto: 'Lee el Excel, revisa la calidad, resume por roca y exporta tabla y gráfico. Es un análisis completo en una sola celda.',
-        codigo: 'import pandas as pd\nimport matplotlib.pyplot as plt\n\ndf = pd.read_excel("muestras_geologia.xlsx", sheet_name="Muestras")\nassert df.notna().all().all(), "Hay datos faltantes"\nassert not df["muestra"].duplicated().any(), "Hay muestras repetidas"\nassert df["ley_cu_pct"].between(0, 100).all(), "Hay leyes fuera de 0-100 %"\nprint("Revisión completada:", len(df), "filas válidas.")\n\ndf["ley_por_tonelaje"] = df["ley_cu_pct"] * df["tonelaje_t"]\ntabla = df.groupby("roca").agg(\n    muestras=("muestra", "count"),\n    simple_pct=("ley_cu_pct", "mean"),\n    ley_t=("ley_por_tonelaje", "sum"),\n    tonelaje_t=("tonelaje_t", "sum"))\ntabla["ponderada_pct"] = tabla["ley_t"] / tabla["tonelaje_t"]\ntabla = tabla.drop(columns="ley_t")\ntabla.to_excel("proyecto_geologia.xlsx")\n\ntabla["ponderada_pct"].plot.bar(color="#2156c4", rot=0)\nplt.ylabel("Ley ponderada de Cu (%)")\nplt.title("Comparación por roca: datos simulados")\nplt.tight_layout()\nplt.savefig("proyecto_geologia.png", dpi=160)\nplt.show()\nprint(tabla.round(2))',
+        codigo: 'import pandas as pd\nimport matplotlib.pyplot as plt\n\ndf = pd.read_excel("muestras_geologia.xlsx", sheet_name="Muestras")\nassert df.notna().all().all(), "Hay datos faltantes"\nassert not df["muestra"].duplicated().any(), "Hay muestras repetidas"\nassert df["ley_cu_pct"].between(0, 100).all(), "Hay leyes fuera de 0-100 %"\nprint("Revisión completada:", len(df), "filas válidas.")\n\ndf["ley_por_tonelaje"] = df["ley_cu_pct"] * df["tonelaje_t"]\ntabla = df.groupby("roca").agg(\n    muestras=("muestra", "count"),\n    simple_pct=("ley_cu_pct", "mean"),\n    ley_t=("ley_por_tonelaje", "sum"),\n    tonelaje_t=("tonelaje_t", "sum"))\ntabla["ponderada_pct"] = tabla["ley_t"] / tabla["tonelaje_t"]\ntabla = tabla.drop(columns="ley_t")\ntabla.to_excel("proyecto_rocas.xlsx")\n\ntabla["ponderada_pct"].plot.bar(color="#2156c4", rot=0)\nplt.ylabel("Ley ponderada de Cu (%)")\nplt.title("Comparación por roca: datos simulados")\nplt.tight_layout()\nplt.savefig("proyecto_rocas.png", dpi=160)\nplt.show()\nprint(tabla.round(2))',
         espera: ['Revisión completada: 12 filas válidas', 'Diorita\\s+4\\s+0\\.8\\s+1000\\s+0\\.84'],
         debe: 'Revisión completada: 12 filas válidas, la tabla por roca y un gráfico de barras. Diorita tiene la mayor ley ponderada: 0.84 %.' },
-      { id: 'd5c3', titulo: 'Ruta Metalurgia: recuperación en el tiempo', pesado: 'pandas y matplotlib', figuras: 1,
-        texto: 'Revisa la prueba, calcula el cobre recuperado en cada tiempo y exporta tabla y gráfico.',
-        codigo: 'import pandas as pd\nimport matplotlib.pyplot as plt\n\nensayo = pd.read_csv("recuperacion.csv")\nassert ensayo.notna().all().all(), "Hay datos faltantes"\nassert ensayo["recuperacion_pct"].between(0, 100).all(), "Recuperación fuera de 0-100 %"\nassert ensayo["tiempo_min"].is_monotonic_increasing, "Los tiempos deben estar en orden"\n\ncu_contenido_t = 12\nensayo["cu_recuperado_t"] = cu_contenido_t * ensayo["recuperacion_pct"] / 100\nensayo.to_excel("proyecto_metalurgia.xlsx", index=False)\n\nplt.plot(ensayo["tiempo_min"], ensayo["recuperacion_pct"], marker="o")\nplt.xlabel("Tiempo (min)")\nplt.ylabel("Recuperación de Cu (%)")\nplt.ylim(0, 100)\nplt.title("Prueba de recuperación: datos simulados")\nplt.grid(alpha=0.3)\nplt.tight_layout()\nplt.savefig("proyecto_metalurgia.png", dpi=160)\nplt.show()\nprint(ensayo.to_string(index=False))',
-        espera: ['30\\s+80\\s+9\\.6', '60\\s+86\\s+10\\.32'],
-        debe: 'La tabla con siete tiempos. A 30 min: 9.6 t recuperadas; a 60 min: 10.32 t.' },
+      { id: 'd5g3', titulo: 'Ruta Sondaje: tramos sobre el corte', pesado: 'pandas y matplotlib', figuras: 1,
+        texto: 'Revisa el sondaje, clasifica cada tramo con la ley de corte y exporta tabla y perfil. Es la regla del martes aplicada a la profundidad.',
+        codigo: 'import pandas as pd\nimport matplotlib.pyplot as plt\n\nsondaje = pd.read_csv("sondaje.csv")\nassert sondaje.notna().all().all(), "Hay datos faltantes"\nassert sondaje["ley_cu_pct"].between(0, 100).all(), "Hay leyes fuera de 0-100 %"\nassert (sondaje["hasta_m"] > sondaje["desde_m"]).all(), "Hay tramos con profundidades invertidas"\n\ncorte_pct = 0.5\nsondaje["largo_m"] = sondaje["hasta_m"] - sondaje["desde_m"]\nsondaje["clasificacion"] = sondaje["ley_cu_pct"].apply(lambda ley: "Cumple corte" if ley >= corte_pct else "Bajo corte")\nsondaje.to_excel("proyecto_sondaje.xlsx", index=False)\n\nplt.barh(sondaje["desde_m"], sondaje["ley_cu_pct"], height=sondaje["largo_m"], align="edge", edgecolor="white")\nplt.axvline(corte_pct, color="black", linestyle="--")\nplt.gca().invert_yaxis()\nplt.xlabel("Ley de Cu (%)")\nplt.ylabel("Profundidad (m)")\nplt.title("Perfil del sondaje: datos simulados")\nplt.tight_layout()\nplt.savefig("proyecto_sondaje.png", dpi=160)\nplt.show()\nprint(sondaje.to_string(index=False))\nprint(sondaje.groupby("clasificacion")["largo_m"].sum())',
+        espera: ['30\\s+40\\s+1\\.0\\s+10\\s+Cumple corte', 'Bajo corte\\s+40', 'Cumple corte\\s+30'],
+        debe: 'La tabla con los siete tramos y su clasificación. Al final: Bajo corte 40 y Cumple corte 30, en metros.' },
       { id: 'd5c4', titulo: 'Verifica una fila a mano',
         texto: 'Toda entrega necesita una comprobación que no dependa de la IA. Aquí se repite la media ponderada de Andesita con sumas simples.',
         codigo: 'leyes = [0.2, 0.4, 0.6, 0.8]\ntonelajes = [100, 200, 300, 400]\nsuma = sum(ley * t for ley, t in zip(leyes, tonelajes))\ntotal = sum(tonelajes)\nprint(f"{suma:.0f} / {total} = {suma / total:.2f} %")',
@@ -201,39 +201,39 @@ window.CURSO_EXTRA = {
         explica: 'Importar, leer, revisar, resumir y exportar. Revisar va antes de resumir: un faltante cambia el promedio.' }
     ],
     4: [
-      { id: 'd4r1', tipo: 'num', titulo: 'Lee la curva',
-        texto: 'Usa el gráfico de la estación Explora. Hay 12 t de Cu contenido.',
+      { id: 'd4s1', tipo: 'num', titulo: 'Lee el perfil',
+        texto: 'Usa el perfil de la estación Explora, con el corte en 0.50 %.',
         cabecera: ['Pregunta', 'Respuesta'],
-        filas: [{ datos: ['Recuperación a 45 min (%)'], valor: 84 }, { datos: ['Cu recuperado a 45 min (t)'], valor: 10.08 }, { datos: ['Cu no recuperado a 45 min (t)'], valor: 1.92 }] },
-      { id: 'd4r2', tipo: 'num', titulo: 'Balance con otras recuperaciones',
-        texto: 'Siempre con 12 t de Cu contenido.',
-        cabecera: ['Recuperación (%)', 'Cu recuperado (t)'],
-        filas: [{ datos: ['50'], valor: 6 }, { datos: ['90'], valor: 10.8 }] },
-      { id: 'd4r3', tipo: 'clasifica', titulo: '¿Qué gráfico responde cada pregunta?',
+        filas: [{ datos: ['Ley del tramo de 30 a 40 m (%)'], valor: 1 }, { datos: ['Metros sobre el corte (m)'], valor: 30 }, { datos: ['Metros bajo el corte (m)'], valor: 40 }] },
+      { id: 'd4s2', tipo: 'num', titulo: 'El mismo sondaje con otros cortes',
+        texto: 'Siempre con el sondaje simulado de 70 m. Mueve el corte en el simulador o cuenta las barras.',
+        cabecera: ['Corte de Cu (%)', 'Metros sobre el corte (m)'],
+        filas: [{ datos: ['0.40'], valor: 40 }, { datos: ['0.80'], valor: 20 }] },
+      { id: 'd4s3', tipo: 'clasifica', titulo: '¿Qué gráfico responde cada pregunta?',
         texto: 'Elige el gráfico que conviene.',
-        categorias: ['Histograma', 'Curva', 'Barras'],
+        categorias: ['Histograma', 'Perfil', 'Barras'],
         items: [
           { texto: '¿Cuántas muestras tienen leyes bajas y cuántas altas?', cat: 0 },
-          { texto: '¿Cómo cambia la recuperación con el tiempo?', cat: 1 },
+          { texto: '¿Cómo cambia la ley con la profundidad del sondaje?', cat: 1 },
           { texto: '¿Qué roca tiene la mayor ley ponderada?', cat: 2 }
         ] }
     ],
     5: [
-      { id: 'd5r1', tipo: 'clasifica', titulo: 'Observación, limitación o exceso',
+      { id: 'd5s1', tipo: 'clasifica', titulo: 'Observación, limitación o exceso',
         texto: 'Una conclusión honesta separa lo que los datos muestran de lo que no permiten afirmar.',
         categorias: ['Observación', 'Limitación', 'No se puede afirmar'],
         items: [
           { texto: 'La Diorita tiene la mayor ley ponderada del conjunto: 0.84 %.', cat: 0 },
           { texto: 'Son 12 lotes simulados, no una estimación de recursos.', cat: 1 },
           { texto: 'La Diorita será rentable de explotar.', cat: 2 },
-          { texto: 'Entre 30 y 60 min la recuperación pasa de 80 a 86 %.', cat: 0 },
-          { texto: 'Una sola prueba no establece un óptimo operacional.', cat: 1 },
-          { texto: 'A 90 min la recuperación llegará a 90 %.', cat: 2 }
+          { texto: 'Entre 20 y 50 m el sondaje supera el corte de 0.5 %.', cat: 0 },
+          { texto: 'Un solo sondaje no define la forma ni el tamaño de un cuerpo mineralizado.', cat: 1 },
+          { texto: 'A 100 m de profundidad la ley volverá a subir.', cat: 2 }
         ] },
-      { id: 'd5r2', tipo: 'num', titulo: 'Verifica como lo harías en tu entrega',
+      { id: 'd5s2', tipo: 'num', titulo: 'Verifica como lo harías en tu entrega',
         texto: 'Dos comprobaciones manuales con los datos del curso.',
         cabecera: ['Comprobación', 'Resultado'],
-        filas: [{ datos: ['Cu contenido en 3000 t con ley ponderada 0.6333 % (t, sin decimales)'], valor: 19, tol: 0.05 }, { datos: ['Aumento de recuperación entre 30 y 60 min (puntos porcentuales)'], valor: 6 }] }
+        filas: [{ datos: ['Cu contenido en 3000 t con ley ponderada 0.6333 % (t, sin decimales)'], valor: 19, tol: 0.05 }, { datos: ['Ley media de los tramos de 0.6, 1.0 y 0.8 % (%)'], valor: 0.8 }] }
     ]
   },
 
@@ -242,7 +242,7 @@ window.CURSO_EXTRA = {
     1: [
       { q: 'Tu resultado dice 1200 t de Cu en 1000 t de material. ¿Qué pasó?', a: ['El material es muy rico', 'Faltó dividir la ley entre 100', 'Python se equivocó al multiplicar'], ok: 1, e: 'No puede haber más cobre que material. 1.2 % es 1.2 / 100 = 0.012.' },
       { q: 'En Colab, ¿qué hace Mayús + Intro?', a: ['Borra la celda', 'Ejecuta la celda y muestra el resultado debajo', 'Guarda el cuaderno en Drive'], ok: 1, e: 'Es lo mismo que pulsar el triángulo. Guardar es otra acción: Ctrl+S.' },
-      { q: 'El cobre contenido que calculamos hoy…', a: ['Ya descuenta lo que se pierde en planta', 'Es todo el cobre presente en el material, antes de aplicar recuperación', 'Es la masa del concentrado'], ok: 1, e: 'La recuperación se ve el jueves. Hoy solo se calcula el metal presente.' }
+      { q: 'El cobre contenido que calculamos hoy…', a: ['Es el cobre que ya se puede vender', 'Es todo el cobre presente en el material, según su tonelaje y su ley', 'Es el tonelaje total del material'], ok: 1, e: 'Es una cuenta de contenido: tonelaje × ley / 100. No dice cuánto se puede extraer ni si conviene hacerlo.' }
     ],
     2: [
       { q: '¿Qué le falta a esta petición? "Hazme un programa para clasificar muestras."', a: ['Nada, está completa', 'Datos con unidades, la regla y una prueba esperada', 'Solo le falta decir por favor'], ok: 1, e: 'Sin datos, regla ni prueba, la IA tiene que adivinar y tú no puedes comprobar.' },
@@ -256,8 +256,8 @@ window.CURSO_EXTRA = {
     ],
     4: [
       { q: 'Cambias bins de 5 a 8 en el histograma. ¿Qué cambia?', a: ['El número de muestras', 'Cómo se agrupan las mismas 12 muestras', 'Las leyes de las muestras'], ok: 1, e: 'Las frecuencias siguen sumando 12. Solo cambia el ancho de los intervalos.' },
-      { q: 'Recuperación de 86 % significa…', a: ['86 toneladas de cobre', '86 % del cobre contenido', '86 % del tonelaje total de material'], ok: 1, e: 'Se aplica al cobre contenido: 12 t × 86 / 100 = 10.32 t.' },
-      { q: 'La prueba termina en 60 min con 86 %. ¿Qué recuperación hay a 120 min?', a: ['Cerca de 100 %', 'El doble: 172 %', 'No se sabe: no hay dato y no se extrapola'], ok: 2, e: 'El gráfico une observaciones. Fuera del rango medido no dice nada.' }
+      { q: 'En el perfil del sondaje, el eje vertical está invertido para que…', a: ['El gráfico se vea más ordenado', 'La profundidad aumente hacia abajo, como en el terreno', 'Las leyes altas queden arriba'], ok: 1, e: 'Es la convención de un perfil: 0 m arriba, en la boca del sondaje, y la profundidad crece hacia abajo.' },
+      { q: 'El sondaje termina a 70 m con una ley de 0.3 %. ¿Qué ley hay a 100 m?', a: ['Cerca de 0 %', 'La misma: 0.3 %', 'No se sabe: no hay muestra y no se extrapola'], ok: 2, e: 'El perfil muestra lo que se midió. Más abajo de 70 m no hay muestra, así que no dice nada.' }
     ],
     5: [
       { q: 'Quieres usar un Excel real de una empresa en el chatbot. Antes debes…', a: ['Subirlo completo para que la IA entienda mejor', 'Contar con autorización y quitar datos confidenciales o personales', 'Cambiarle el nombre al archivo'], ok: 1, e: 'Lo que se pega en un chatbot sale de tu equipo. Usa datos permitidos o simulados.' },
@@ -278,7 +278,7 @@ window.CURSO_EXTRA = {
     1: ['Ejecuté el cálculo base y obtuve 12.00 t y 12000 kg.', 'Cambié un dato y comprobé el resultado con calculadora.', 'Guardé mi cuaderno en Drive con mi nombre.'],
     2: ['Guardé el prompt que usé con el chatbot.', 'Probé los tres casos: 0.49, 0.50 y 0.51.', 'Puedo explicar la diferencia entre > y >=.'],
     3: ['Leí el Excel y revisé faltantes y repetidos.', 'Calculé media simple y ponderada, y verifiqué Andesita a mano.', 'Descargué la tabla resumen por roca.'],
-    4: ['Generé el histograma de las 12 leyes.', 'Generé la curva de recuperación con ejes y unidades.', 'Comprobé el balance 9.6 t + 2.4 t = 12 t y escribí tres observaciones.'],
+    4: ['Generé el histograma de las 12 leyes.', 'Generé el perfil del sondaje con ejes, unidades y la línea de corte.', 'Comprobé que 30 m + 40 m = 70 m y escribí tres observaciones.'],
     5: ['Cuaderno .ipynb que se ejecuta en orden.', 'Tabla .xlsx exportada.', 'Gráfico .png con unidades y origen.', 'Ficha con pregunta, comprobación, tres conclusiones y una limitación.']
   },
 
@@ -323,12 +323,14 @@ window.CURSO_EXTRA = {
     ['DataFrame', 'El nombre que pandas da a una tabla con filas y columnas. Se suele llamar df.'],
     ['matplotlib', 'Una herramienta de Python para dibujar gráficos.'],
     ['Ley', 'La concentración de un metal en el material. Una ley de Cu de 1.2 % significa 1.2 t de cobre por cada 100 t.'],
-    ['Cobre contenido', 'El cobre presente en el material: tonelaje × ley / 100. No incluye la recuperación.'],
+    ['Cobre contenido', 'El cobre presente en el material: tonelaje × ley / 100.'],
     ['Ley de corte', 'El valor de ley que se usa como umbral para clasificar. En el taller es una regla didáctica.'],
     ['Media simple', 'La suma de las leyes dividida entre el número de muestras. Cada muestra pesa igual.'],
     ['Media ponderada', 'Σ(ley × tonelaje) / Σ(tonelaje). Cada ley pesa según el tonelaje que representa.'],
     ['Histograma', 'Un gráfico que cuenta cuántos datos caen en cada intervalo.'],
-    ['Recuperación', 'El porcentaje del metal contenido que se obtiene en el proceso.'],
+    ['Sondaje', 'Una perforación que saca muestras de roca a distintas profundidades. En el taller se usa un sondaje simulado de 70 m.'],
+    ['Tramo', 'Una parte del sondaje, de una profundidad a otra. Aquí cada tramo mide 10 m y tiene su propia ley.'],
+    ['Perfil', 'Un gráfico que muestra cómo cambia la ley con la profundidad. La profundidad va en el eje vertical y crece hacia abajo.'],
     ['Evidencia', 'Lo que guardas para demostrar tu práctica: cuaderno, tabla, gráfico y comprobación.']
   ]
 };

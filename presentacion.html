@@ -50,7 +50,7 @@ h1 { font-size: 3em; line-height: 1.05; letter-spacing: -.025em; font-weight: 80
 <body>
 
 <section class="s on">
-  <div class="top"><div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5.5 40 14.75v18.5L24 42.5 8 33.25v-18.5z" fill="#0ae98a" stroke="#0ae98a" stroke-width="5" stroke-linejoin="round"/><path d="M16.5 17.5 24 24l-7.5 6.5M27 31h6.5" fill="none" stroke="#04231a" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Python <span>práctico</span></div><div class="pag">Geología y Procesos Metalúrgicos · UNA Puno</div></div>
+  <div class="top"><div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5.5 40 14.75v18.5L24 42.5 8 33.25v-18.5z" fill="#0ae98a" stroke="#0ae98a" stroke-width="5" stroke-linejoin="round"/><path d="M16.5 17.5 24 24l-7.5 6.5M27 31h6.5" fill="none" stroke="#04231a" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Python <span>práctico</span></div><div class="pag">Geología · UNA Puno</div></div>
   <div class="doc">
     <div>
       <p class="over">Tu docente en este taller</p>
@@ -76,11 +76,11 @@ h1 { font-size: 3em; line-height: 1.05; letter-spacing: -.025em; font-weight: 80
       <p class="over">Lo que haremos esta semana</p>
       <h1>Cinco tardes, de cero a tu primer análisis</h1>
       <ol class="dias">
-        <li class="hoy"><span class="d">Lunes <small>14 de diciembre</small></span><span class="t">Mi primer cálculo en Python</span><span class="hoy-b">Hoy</span></li>
-        <li><span class="d">Martes <small>15 de diciembre</small></span><span class="t">Pedir ayuda a la IA y revisar su respuesta</span></li>
-        <li><span class="d">Miércoles <small>16 de diciembre</small></span><span class="t">De Excel a una tabla comprobable</span></li>
-        <li><span class="d">Jueves <small>17 de diciembre</small></span><span class="t">Gráficos que ayudan a explicar</span></li>
-        <li><span class="d">Viernes <small>18 de diciembre</small></span><span class="t">Mi primer análisis completo</span></li>
+        <li data-f="2026-12-14"><span class="d">Lunes <small>14 de diciembre</small></span><span class="t">Mi primer cálculo en Python</span></li>
+        <li data-f="2026-12-15"><span class="d">Martes <small>15 de diciembre</small></span><span class="t">Pedir ayuda a la IA y revisar su respuesta</span></li>
+        <li data-f="2026-12-16"><span class="d">Miércoles <small>16 de diciembre</small></span><span class="t">De Excel a una tabla comprobable</span></li>
+        <li data-f="2026-12-17"><span class="d">Jueves <small>17 de diciembre</small></span><span class="t">Gráficos que ayudan a explicar</span></li>
+        <li data-f="2026-12-18"><span class="d">Viernes <small>18 de diciembre</small></span><span class="t">Mi primer análisis completo</span></li>
       </ol>
     </div>
     <div class="como">
@@ -96,7 +96,7 @@ h1 { font-size: 3em; line-height: 1.05; letter-spacing: -.025em; font-weight: 80
 </section>
 
 <section class="s">
-  <div class="top"><div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5.5 40 14.75v18.5L24 42.5 8 33.25v-18.5z" fill="#0ae98a" stroke="#0ae98a" stroke-width="5" stroke-linejoin="round"/><path d="M16.5 17.5 24 24l-7.5 6.5M27 31h6.5" fill="none" stroke="#04231a" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Python <span>práctico</span></div><div class="pag">Geología y Procesos Metalúrgicos · UNA Puno</div></div>
+  <div class="top"><div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5.5 40 14.75v18.5L24 42.5 8 33.25v-18.5z" fill="#0ae98a" stroke="#0ae98a" stroke-width="5" stroke-linejoin="round"/><path d="M16.5 17.5 24 24l-7.5 6.5M27 31h6.5" fill="none" stroke="#04231a" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Python <span>práctico</span></div><div class="pag">Geología · UNA Puno</div></div>
   <div class="doc con">
     <p class="over">Contacto</p>
     <h1>Sigamos en contacto</h1>
@@ -116,6 +116,10 @@ h1 { font-size: 3em; line-height: 1.05; letter-spacing: -.025em; font-weight: 80
 <script>
 (function () {
   var s = document.querySelectorAll('.s'), i = 0;
+  /* marca como Hoy el día que corresponde, con la fecha de Lima */
+  var f; try { f = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Lima', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()); } catch (e) { f = new Date().toISOString().slice(0, 10); }
+  var d = document.querySelectorAll('.dias li[data-f]');
+  for (var j = 0; j < d.length; j++) if (d[j].getAttribute('data-f') === f) { d[j].className = 'hoy'; var b = document.createElement('span'); b.className = 'hoy-b'; b.textContent = 'Hoy'; d[j].appendChild(b); }
   function ve(n) { i = Math.max(0, Math.min(s.length - 1, n)); for (var k = 0; k < s.length; k++) s[k].classList.toggle('on', k === i); }
   document.addEventListener('keydown', function (e) {
     if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ' || e.key === 'Enter') { e.preventDefault(); ve(i + 1); }

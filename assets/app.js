@@ -10,7 +10,7 @@
     1: ['¿Cuánto cobre hay?', 'Mueve el tonelaje y la ley. Mira cómo cambia el cobre contenido y qué pasa si olvidas dividir entre 100.'],
     2: ['La ley de corte, a la vista', 'Mueve el corte y cambia la regla. Cuenta cuántas muestras cumplen antes de mirar el número.'],
     3: ['¿Media simple o media ponderada?', 'Cambia los tonelajes y observa cuál de las dos medias se mueve.'],
-    4: ['Leer un histograma y una curva', 'Cambia los intervalos del histograma y recorre la prueba de recuperación.'],
+    4: ['Leer un histograma y un perfil', 'Cambia los intervalos del histograma y mueve la ley de corte sobre el perfil del sondaje.'],
     5: ['Planifica tu proyecto', 'Elige una ruta y completa tu ficha. Es lo que entregarás hoy.']
   };
   let limpiar = [], actual = { v: 'inicio' };
@@ -94,7 +94,7 @@
   const h2 = (i, t) => '<h2 class="hi"><span class="hi-i">' + ik(i) + '</span><span>' + t + '</span></h2>';
   const h3 = (i, t) => '<h3 class="hi3">' + ik(i) + '<span>' + t + '</span></h3>';
   const COLAB = '<img class="lg" src="assets/logos/colab.svg?v=7" alt="" width="18" height="18">';
-  const MARCAS = [['python', 'Python', 'El lenguaje del taller. Lo escribes y lo ejecutas desde el lunes.'], ['colab', 'Google Colab', 'El cuaderno en el navegador donde guardas tu trabajo.'], ['pandas', 'pandas', 'Lee tus tablas de Excel y CSV y calcula promedios.'], ['matplotlib', 'Matplotlib', 'Dibuja histogramas y curvas de recuperación.'], ['excel', 'Excel', 'Tus datos de siempre: los abres desde Python.']];
+  const MARCAS = [['python', 'Python', 'El lenguaje del taller. Lo escribes y lo ejecutas desde el lunes.'], ['colab', 'Google Colab', 'El cuaderno en el navegador donde guardas tu trabajo.'], ['pandas', 'pandas', 'Lee tus tablas de Excel y CSV y calcula promedios.'], ['matplotlib', 'Matplotlib', 'Dibuja histogramas y perfiles de sondaje.'], ['excel', 'Excel', 'Tus datos de siempre: los abres desde Python.']];
   const mins = s => Math.max(1, Math.round(s / 60)) + ' min';
   function metaEst(d, k) {
     const n = d.n;
@@ -125,18 +125,18 @@
     ['¿Se guarda mi avance?', 'Sí, en este navegador y en este equipo. No se envía a ningún servidor. Si cambias de equipo, ingresa otra vez con tu código: el avance empieza de nuevo en ese equipo. Tu evidencia real es el cuaderno guardado en tu Drive.'],
     ['¿Qué chatbot debo usar?', 'El que ya uses: ChatGPT, Gemini o Claude. El método es el mismo con cualquiera: pides con contexto, datos y una prueba, y verificas la respuesta con un cálculo a mano.'],
     ['¿Puedo usar mis propios datos?', 'El viernes, si quieres. Solo con autorización y sin datos confidenciales ni personales. Los archivos del curso son simulados y sirven para todo el recorrido.'],
-    ['¿Los datos del curso son reales?', 'No. Son datos simulados con fines didácticos. Las leyes de corte y los resultados no indican rentabilidad ni describen un yacimiento o una planta real.'],
+    ['¿Los datos del curso son reales?', 'No. Son datos simulados con fines didácticos. Las leyes de corte y los resultados no indican rentabilidad ni describen un yacimiento real.'],
     ['¿Qué hago si una celda tarda mucho?', 'La primera ejecución descarga Python en tu navegador y puede tardar unos segundos; las de pandas y gráficos, un poco más. Si se queda detenida, pulsa Detener o Reiniciar Python y vuelve a ejecutar desde la primera celda.']
   ];
   function inicio() {
-    document.title = 'Python práctico · Geología y Metalurgia · UNA Puno';
+    document.title = 'Python práctico · Geología · UNA Puno';
     const hoy = A.diaDeHoy(), s0 = sesion(), v0 = C.videos[0], nom = ((S().acceso || {}).nombre || '').split(' ')[0], t = A.avanceTotal();
     const nCel = Object.values(X.celdas).reduce((a, b) => a + b.length, 0), nRet = Object.values(X.retos).reduce((a, b) => a + b.length, 0);
     const dn = hoy || s0.n, cta = s0.e === 'fin' ? ['#/avance', 'Ver mi avance'] : !puede(dn) ? ['#/dia/' + dn, 'Ver el adelanto del ' + C.days[dn - 1].day.toLowerCase()] : hoy ? ['#/dia/' + hoy, 'Entrar a la sesión de hoy'] : ['#/dia/' + s0.n, 'Empezar por el ' + C.days[s0.n - 1].day.toLowerCase()];
     app.innerHTML =
       '<section class="band" aria-label="Sesión en curso"><div class="wrap band-in" id="band"></div></section>' +
       '<section class="curso"><div class="wrap curso-in"><div class="curso-t"><span class="insignia" aria-hidden="true">' + LOGO + '</span>' + (nom ? '<p class="hola">Hola, ' + esc(nom) + '</p>' : '') +
-      '<h1>Taller de Python práctico con ayuda de la IA</h1><p class="curso-m"><b>Geología y Procesos Metalúrgicos</b> · UNA Puno</p><p class="curso-m">Del 14 al 18 de diciembre de 2026 · 3:00 a 5:00 p. m.</p>' +
+      '<h1>Taller de Python práctico con ayuda de la IA</h1><p class="curso-m"><b>Geología</b> · UNA Puno</p><p class="curso-m">Del 14 al 18 de diciembre de 2026 · 3:00 a 5:00 p. m.</p>' +
       '<ul class="chips"><li>' + ICO.nivel + ' Nivel inicial</li><li>' + ICO.cal + ' 5 sesiones</li><li>' + ICO.reloj + ' 10 horas en sala</li><li>' + ICO.code + ' ' + nCel + ' celdas de Python</li><li>' + ICO.reto + ' ' + nRet + ' retos</li></ul>' +
       '<p class="lead">Empieza desde cero. Ejecutas Python en esta misma página, mueves los simuladores, resuelves retos que se corrigen solos y aprendes a pedirle ayuda a la IA comprobando cada resultado a mano.</p></div>' +
       '<aside class="curso-v"><div class="vcard">' + videoBox(v0) + '</div><a class="btn big wide" href="' + cta[0] + '">' + cta[1] + '</a><p class="cap">Video: cómo abrir el curso en Google Colab (' + mins(v0.duration) + ').</p></aside></div></section>' +
@@ -154,8 +154,8 @@
 
       '<section class="sec">' + h2('download', 'Descargas') + '<div class="down-grid">' +
       '<div class="panel">' + h3('book-open', 'Guías') + '<ul class="files"><li><a href="guias/Guia_del_participante.pdf" target="_blank" rel="noopener">Guía del participante (PDF)</a></li><li><a href="guias/Aprender_con_chatbots.pdf" target="_blank" rel="noopener">Aprender con chatbots (PDF)</a></li></ul></div>' +
-      '<div class="panel">' + h3('notebook-text', 'Cuadernos de Colab') + '<ul class="files"><li><a href="' + C.masterColabUrl + '" target="_blank" rel="noopener">Abrir el curso completo en Colab ' + ICON.ext + '</a></li>' + C.days.map(d => puede(d.n) ? '<li><a href="cuadernos/' + d.notebook + '" download>' + d.day + ' (.ipynb)</a></li>' : '<li class="cerr">' + ik('lock') + '<span>' + d.day + ' (.ipynb) · se abre ese día a las 3:00 p. m.</span></li>').join('') + '<li><a href="cuadernos/00_Curso_completo_Geologia_Metalurgia.ipynb" download>Curso completo (.ipynb)</a></li></ul></div>' +
-      '<div class="panel">' + h3('file-spreadsheet', 'Datos simulados') + '<ul class="files"><li><a href="datos/muestras_geologia.xlsx" download>muestras_geologia.xlsx</a></li><li><a href="datos/muestras_geologia.csv" download>muestras_geologia.csv</a></li><li><a href="datos/muestras_con_errores.csv" download>muestras_con_errores.csv</a></li><li><a href="datos/recuperacion.csv" download>recuperacion.csv</a></li></ul><p class="cap">12 muestras de tres tipos de roca y una prueba de recuperación de siete tiempos.</p></div>' +
+      '<div class="panel">' + h3('notebook-text', 'Cuadernos de Colab') + '<ul class="files"><li><a href="' + C.masterColabUrl + '" target="_blank" rel="noopener">Abrir el curso completo en Colab ' + ICON.ext + '</a></li>' + C.days.map(d => puede(d.n) ? '<li><a href="cuadernos/' + d.notebook + '" download>' + d.day + ' (.ipynb)</a></li>' : '<li class="cerr">' + ik('lock') + '<span>' + d.day + ' (.ipynb) · se abre ese día a las 3:00 p. m.</span></li>').join('') + '<li><a href="cuadernos/00_Curso_completo_Geologia.ipynb" download>Curso completo (.ipynb)</a></li></ul></div>' +
+      '<div class="panel">' + h3('file-spreadsheet', 'Datos simulados') + '<ul class="files"><li><a href="datos/muestras_geologia.xlsx" download>muestras_geologia.xlsx</a></li><li><a href="datos/muestras_geologia.csv" download>muestras_geologia.csv</a></li><li><a href="datos/muestras_con_errores.csv" download>muestras_con_errores.csv</a></li><li><a href="datos/sondaje.csv" download>sondaje.csv</a></li></ul><p class="cap">12 muestras de tres tipos de roca y un sondaje de siete tramos.</p></div>' +
       '</div></section>' +
 
       '<section class="sec">' + h2('circle-help', 'Preguntas frecuentes') + '<div class="faq">' + FAQ.map(q => '<details><summary>' + esc(q[0]) + '</summary><p>' + esc(q[1]) + '</p></details>').join('') + '</div></section></div>';
@@ -192,7 +192,7 @@
       '<div class="field"><label for="pn">Tu nombre y apellido</label><input id="pn" type="text" maxlength="60" placeholder="Así aparecerá en tu ficha de entrega" autocomplete="name"></div>' +
       '<p class="pm" id="pm" role="alert"></p><button class="btn big" type="submit" id="pb">Entrar al taller ' + ICON.right + '</button>' +
       '<p class="cap">Tu nombre y tu avance se guardan solo en este equipo. Si no tienes código, pídelo al docente del taller.</p></form>' +
-      '<aside class="puerta-l"><p class="over">Taller · 14 al 18 de diciembre de 2026 · UNA Puno</p><h2>Python práctico para Geología y Procesos Metalúrgicos</h2><ul class="logros ic"><li>' + ik('terminal') + '<span>Python que se ejecuta aquí mismo, sin instalar nada</span></li><li>' + ik('sliders-horizontal') + '<span>Simuladores, retos y preguntas con corrección inmediata</span></li><li>' + ik('circle-play') + '<span>Seis videos cortos y cuadernos para Google Colab</span></li><li>' + ik('sparkles') + '<span>Una guía paso a paso para trabajar con la IA</span></li></ul><p class="over marcas-o">Vas a trabajar con</p><ul class="marcas-f">' + MARCAS.map(m => '<li><img src="assets/logos/' + m[0] + '.svg?v=7" alt="' + m[1] + '" title="' + m[1] + '" width="30" height="30"></li>').join('') + '</ul></aside></section>';
+      '<aside class="puerta-l"><p class="over">Taller · 14 al 18 de diciembre de 2026 · UNA Puno</p><h2>Python práctico para Geología</h2><ul class="logros ic"><li>' + ik('terminal') + '<span>Python que se ejecuta aquí mismo, sin instalar nada</span></li><li>' + ik('sliders-horizontal') + '<span>Simuladores, retos y preguntas con corrección inmediata</span></li><li>' + ik('circle-play') + '<span>Seis videos cortos y cuadernos para Google Colab</span></li><li>' + ik('sparkles') + '<span>Una guía paso a paso para trabajar con la IA</span></li></ul><p class="over marcas-o">Vas a trabajar con</p><ul class="marcas-f">' + MARCAS.map(m => '<li><img src="assets/logos/' + m[0] + '.svg?v=7" alt="' + m[1] + '" title="' + m[1] + '" width="30" height="30"></li>').join('') + '</ul></aside></section>';
     const pc = $('#pc'), pn = $('#pn'), pb = $('#pb'), pm = $('#pm'), msg = (t, ok) => { pm.textContent = t; pm.className = 'pm' + (ok ? ' ok' : ''); };
     pc.oninput = () => { const d = pc.value.replace(/\D/g, '').slice(0, 6); pc.value = d.length > 3 ? d.slice(0, 3) + ' ' + d.slice(3) : d; if (d.length === 6 && !pn.value.trim()) pn.focus(); };
     $('#pf').onsubmit = async ev => {
@@ -369,7 +369,7 @@
         return '<details class="av"' + (av.k && av.pct < 100 ? ' open' : '') + '><summary>' + A.anillo(av.pct, 32) + '<span><b>' + d.day + ' · ' + esc(d.title) + '</b><small>' + av.k + ' de ' + av.total + ' actividades</small></span></summary><ul>' + it.map(i => '<li class="' + (hecho(i.id) ? 'ok' : '') + '"><a href="#/dia/' + d.n + '/' + i.est + '"><span class="mk">' + (hecho(i.id) ? ICON.check : '') + '</span>' + esc(i.t) + '<small>' + EST[i.est - 1][0] + '</small></a></li>').join('') + '</ul></details>'; }).join('') +
       '<div class="row"><button type="button" class="btn" id="avd">' + ICON.down2 + ' Descargar mi registro</button><button type="button" class="btn ghost" id="avr">' + ik('rotate-ccw') + ' Borrar mi avance</button><button type="button" class="btn ghost" id="avs">' + ik('log-out') + ' Cerrar sesión</button></div><div id="avc"></div>' +
       '<p class="cap">Tu avance se guarda solo en este navegador. No se envía a ningún servidor. La evidencia del taller es tu cuaderno guardado en Drive.</p></div>';
-    $('#avd').onclick = () => { const l = ['MI AVANCE', 'Python práctico · Geología y Procesos Metalúrgicos · UNA Puno', 'Participante: ' + ((S().acceso || {}).nombre || ''), 'Fecha: ' + A.hoyLima(), 'Total: ' + t.k + ' de ' + t.total + ' actividades (' + t.pct + ' %)', ''];
+    $('#avd').onclick = () => { const l = ['MI AVANCE', 'Python práctico · Geología · UNA Puno', 'Participante: ' + ((S().acceso || {}).nombre || ''), 'Fecha: ' + A.hoyLima(), 'Total: ' + t.k + ' de ' + t.total + ' actividades (' + t.pct + ' %)', ''];
       C.days.forEach(d => { const av = A.avanceDia(d.n); l.push(d.day + ' ' + d.date + ' · ' + d.title + ' · ' + av.k + ' de ' + av.total); A.itemsDia(d.n).forEach(i => l.push('  [' + (hecho(i.id) ? 'x' : ' ') + '] ' + i.t)); l.push(''); });
       descarga('mi_avance_python.txt', l.join('\r\n')); };
     $('#avr').onclick = () => { $('#avc').innerHTML = '<div class="verdict warn"><p><b>¿Borrar todo tu avance?</b> Se borran las marcas, tu código modificado y tu ficha en este navegador. No se puede deshacer.</p><div class="row"><button type="button" class="btn" id="avsi">Sí, borrar</button><button type="button" class="btn ghost" id="avno">Cancelar</button></div></div>';
