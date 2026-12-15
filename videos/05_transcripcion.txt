@@ -2,13 +2,13 @@ Preparar y entregar tu proyecto
 Voz sintética: ElevenLabs, Brian.
 
 Elige una pregunta pequeña
-El proyecto puede comparar leyes por roca o describir la recuperación en el tiempo. También puedes usar un archivo propio permitido. Si no tienes uno, el cuaderno incluye dos rutas con datos simulados.
+El proyecto puede comparar leyes por tipo de roca o ubicar los tramos de un sondaje que superan la ley de corte. También puedes usar un archivo propio permitido. Si no tienes uno, el cuaderno incluye dos rutas con datos simulados.
 
 Describe y revisa
 Indica qué representa cada fila y cuáles son las unidades. Conserva el archivo original. Ejecuta primero la revisión de datos. Si encuentras incidencias, documenta y resuelve antes de resumir.
 
 Verifica un resultado
-Calcula manualmente una operación del análisis. En Geología puedes verificar Andesita: cero punto seis por ciento. En Metalurgia puedes verificar nueve punto seis toneladas de cobre recuperado a treinta minutos.
+Calcula manualmente una operación del análisis. En la ruta Rocas puedes verificar Andesita: cero punto seis por ciento. En la ruta Sondaje puedes verificar treinta metros sobre el corte, con una ley media de cero punto ocho por ciento.
 
 Explica tus conclusiones
 Escribe una observación de la tabla, otra del gráfico y el resultado de la comprobación. Añade una limitación de los datos. Diferencia lo que observaste de lo que todavía no puedes afirmar.

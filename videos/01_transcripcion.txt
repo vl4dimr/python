@@ -2,7 +2,7 @@ Calcular y verificar cobre contenido
 Voz sintética: ElevenLabs, Brian.
 
 Identifica datos y unidades
-Tenemos mil toneladas secas de material y una ley de cobre de uno punto dos por ciento. Queremos conocer el cobre contenido. Todavía no estamos calculando recuperación.
+Tenemos mil toneladas secas de material y una ley de cobre de uno punto dos por ciento. Queremos conocer el cobre contenido.
 
 Convierte el porcentaje
 Uno punto dos por ciento equivale a cero punto cero doce. Por eso multiplicamos el tonelaje por la ley y dividimos entre cien, una sola vez.

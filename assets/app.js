@@ -67,7 +67,7 @@
   }
   function videoBox(v) { // MP4 primero (lo reproduce cualquier navegador) y WebM de respaldo; los subtítulos van dentro del video
     const b = 'videos/' + v.file.replace(/\.webm$/, '');
-    return '<div class="video-box"><video controls playsinline preload="metadata" poster="assets/poster_' + v.id + '.png?v=6"><source src="' + b + '.mp4?v=6" type="video/mp4"><source src="' + b + '.webm?v=6" type="video/webm">Tu navegador no reproduce este video. Lee la transcripción.</video></div>';
+    return '<div class="video-box"><video controls playsinline preload="metadata" poster="assets/poster_' + v.id + '.png?v=9"><source src="' + b + '.mp4?v=9" type="video/mp4"><source src="' + b + '.webm?v=9" type="video/webm">Tu navegador no reproduce este video. Lee la transcripción.</video></div>';
   }
   function videoHTML(v, visto) {
     return '<div class="video-grid">' + videoBox(v) +
@@ -245,7 +245,7 @@
     document.title = d.day + ': ' + d.title + ' · Python práctico';
     app.innerHTML = '<div class="wrap"><header class="dia-h"><div><p class="over">Sesión ' + n + ' de 5 <span class="badge cerr">' + ik('lock') + ' Adelanto</span></p><h1>' + esc(d.title) + '</h1><ul class="chips"><li>' + ICO.cal + ' ' + d.day + ' ' + d.date + '</li><li>' + ICO.reloj + ' 3:00 a 5:00 p. m.</li></ul><p class="lead">' + esc(d.goal) + '</p></div></header>' +
       '<section class="cerrada"><div class="cerrada-t"><span class="hi-i">' + ik('lock') + '</span><div><h2>Esta sesión se abre ' + abreTxt(n) + '</h2><p>Por ahora puedes ver de qué trata. Las actividades se activan solas al empezar la clase.</p></div></div><div class="cd" id="cd2" role="timer" aria-label="Tiempo que falta para que se abra la sesión"></div></section>' +
-      '<div class="adel"><div class="adel-v"><img src="assets/poster_' + d.video + '.png?v=6" alt="" width="1280" height="720"></div><ol class="adel-l">' + EST.map((e, i) => { const m = metaEst(d, i + 1); return '<li><span class="tl-th">' + EICO[i] + '</span><span class="tl-x"><b>' + e[0] + ': ' + esc(m[0]) + '</b><small>' + m[1] + '</small></span>' + ik('lock') + '</li>'; }).join('') + '</ol></div>' +
+      '<div class="adel"><div class="adel-v"><img src="assets/poster_' + d.video + '.png?v=9" alt="" width="1280" height="720"></div><ol class="adel-l">' + EST.map((e, i) => { const m = metaEst(d, i + 1); return '<li><span class="tl-th">' + EICO[i] + '</span><span class="tl-x"><b>' + e[0] + ': ' + esc(m[0]) + '</b><small>' + m[1] + '</small></span>' + ik('lock') + '</li>'; }).join('') + '</ol></div>' +
       '<nav class="pager" aria-label="Avanzar"><a class="btn ghost" href="' + ant[0] + '">' + ICON.left + ' ' + ant[1] + '</a><a class="btn ghost" href="#/">Volver al inicio</a></nav></div>';
     let iv = 0;
     const cd = $('#cd2'), tic = () => { const ms = abreMs(n) - Date.now(); if (ms <= 0) { clearInterval(iv); if (actual.v === 'dia' && actual.n === n) pinta(); return; } cd.innerHTML = cdHTML(ms); };

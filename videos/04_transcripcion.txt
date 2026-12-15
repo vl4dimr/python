@@ -1,20 +1,20 @@
-Leer gráficos y comprobar recuperación
+Leer un histograma y el perfil de un sondaje
 Voz sintética: ElevenLabs, Brian.
 
 Elige el gráfico
-El histograma agrupa las leyes en intervalos y cuenta muestras. La curva muestra la recuperación en el tiempo. Elige el gráfico según la pregunta que quieras responder.
+El histograma agrupa las leyes en intervalos y cuenta muestras. El perfil muestra cómo cambia la ley con la profundidad de un sondaje. Elige el gráfico según la pregunta que quieras responder.
 
 Revisa los ejes
 En el histograma, el eje horizontal muestra ley de cobre en porcentaje. El eje vertical muestra número de muestras. Cambia los intervalos y verifica que sigan entrando las doce muestras.
 
-Lee una observación
-La prueba simulada registra ochenta por ciento de recuperación a los treinta minutos. A los sesenta minutos registra ochenta y seis por ciento. Son valores acumulados y no deben sumarse.
+Lee el perfil
+El sondaje simulado tiene siete tramos de diez metros. Cada barra es un tramo, y la profundidad crece hacia abajo, como en el terreno. La línea punteada marca el corte de cero punto cinco por ciento.
 
-Aplica recuperación al cobre
-Si el material contiene doce toneladas de cobre y la recuperación es ochenta por ciento, se recuperan nueve punto seis toneladas de cobre. No son toneladas de concentrado.
+Cuenta los tramos que cumplen
+Tres barras pasan la línea: son los tramos entre veinte y cincuenta metros. Suman treinta metros sobre el corte. Como todos los tramos miden lo mismo, su ley media es un promedio simple: cero punto ocho por ciento.
 
-Comprueba el balance
-Al restar nueve punto seis de doce, quedan dos punto cuatro toneladas de cobre no recuperado. En este balance simplificado, ambas cantidades suman las doce toneladas iniciales.
+Comprueba con una suma
+Los otros cuatro tramos quedan bajo el corte y suman cuarenta metros. Treinta metros más cuarenta metros devuelven los setenta metros perforados. Si la suma no cierra, revisa la regla.
 
 Pausa y explica
-Pausa y ejecuta los dos gráficos. Descarga las imágenes y escribe tres observaciones con sus unidades. Incluye una limitación: estos datos simulados no predicen el comportamiento de otra operación.
+Pausa y ejecuta los dos gráficos. Descarga las imágenes y escribe tres observaciones con sus unidades. Incluye una limitación: un solo sondaje simulado no describe todo un yacimiento.

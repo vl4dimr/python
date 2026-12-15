@@ -1,40 +1,37 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:06.133
+00:00:00.000 --> 00:00:05.645
 Tenemos mil toneladas secas de material y una ley de cobre de uno punto dos
 
-00:00:06.133 --> 00:00:10.222
-por ciento. Queremos conocer el cobre contenido. Todavía no estamos
+00:00:05.645 --> 00:00:08.280
+por ciento. Queremos conocer el cobre contenido.
 
-00:00:10.222 --> 00:00:11.040
-calculando recuperación.
-
-00:00:14.040 --> 00:00:19.740
+00:00:11.280 --> 00:00:16.980
 Uno punto dos por ciento equivale a cero punto cero doce. Por eso
 
-00:00:19.740 --> 00:00:25.440
+00:00:16.980 --> 00:00:22.680
 multiplicamos el tonelaje por la ley y dividimos entre cien, una sola vez.
 
-00:00:28.440 --> 00:00:33.526
+00:00:25.680 --> 00:00:30.766
 En el cuaderno, tonelaje y ley son variables. La tercera línea realiza el
 
-00:00:33.526 --> 00:00:37.830
+00:00:30.766 --> 00:00:35.070
 cálculo. Ejecuta la celda y busca doce toneladas debajo del código.
 
-00:00:40.830 --> 00:00:46.434
+00:00:38.070 --> 00:00:43.674
 Ahora usa quinientas toneladas y una ley de dos por ciento. Antes de
 
-00:00:46.434 --> 00:00:50.746
+00:00:43.674 --> 00:00:47.986
 ejecutar, calcula el resultado con una calculadora. Debes obtener diez
 
-00:00:50.746 --> 00:00:52.470
+00:00:47.986 --> 00:00:49.710
 toneladas de cobre contenido.
 
-00:00:55.470 --> 00:00:59.971
+00:00:52.710 --> 00:00:57.211
 Escribe en el cuaderno cómo verificaste el resultado. Confirma que tonelaje
 
-00:00:59.971 --> 00:01:06.108
+00:00:57.211 --> 00:01:03.348
 y ley usan la misma base seca. Guarda tu copia y la operación manual como
 
-00:01:06.108 --> 00:01:06.518
+00:01:03.348 --> 00:01:03.758
 evidencia.

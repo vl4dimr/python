@@ -1,55 +1,55 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:05.036
-El histograma agrupa las leyes en intervalos y cuenta muestras. La curva
+00:00:00.000 --> 00:00:04.710
+El histograma agrupa las leyes en intervalos y cuenta muestras. El perfil
 
-00:00:05.036 --> 00:00:10.491
-muestra la recuperación en el tiempo. Elige el gráfico según la pregunta que
+00:00:04.710 --> 00:00:09.812
+muestra cómo cambia la ley con la profundidad de un sondaje. Elige el
 
-00:00:10.491 --> 00:00:11.330
-quieras responder.
+00:00:09.812 --> 00:00:12.560
+gráfico según la pregunta que quieras responder.
 
-00:00:14.330 --> 00:00:19.920
+00:00:15.560 --> 00:00:21.150
 En el histograma, el eje horizontal muestra ley de cobre en porcentaje. El
 
-00:00:19.920 --> 00:00:24.650
+00:00:21.150 --> 00:00:25.880
 eje vertical muestra número de muestras. Cambia los intervalos y verifica
 
-00:00:24.650 --> 00:00:27.230
+00:00:25.880 --> 00:00:28.460
 que sigan entrando las doce muestras.
 
-00:00:30.230 --> 00:00:35.322
-La prueba simulada registra ochenta por ciento de recuperación a los treinta
+00:00:31.460 --> 00:00:36.429
+El sondaje simulado tiene siete tramos de diez metros. Cada barra es un
 
-00:00:35.322 --> 00:00:40.414
-minutos. A los sesenta minutos registra ochenta y seis por ciento. Son
+00:00:36.429 --> 00:00:41.398
+tramo, y la profundidad crece hacia abajo, como en el terreno. La línea
 
-00:00:40.414 --> 00:00:42.960
-valores acumulados y no deben sumarse.
+00:00:41.398 --> 00:00:45.220
+punteada marca el corte de cero punto cinco por ciento.
 
-00:00:45.960 --> 00:00:52.437
-Si el material contiene doce toneladas de cobre y la recuperación es ochenta
+00:00:48.220 --> 00:00:53.228
+Tres barras pasan la línea: son los tramos entre veinte y cincuenta metros.
 
-00:00:52.437 --> 00:00:58.415
-por ciento, se recuperan nueve punto seis toneladas de cobre. No son
+00:00:53.228 --> 00:00:58.237
+Suman treinta metros sobre el corte. Como todos los tramos miden lo mismo,
 
-00:00:58.415 --> 00:00:59.910
-toneladas de concentrado.
+00:00:58.237 --> 00:01:02.860
+su ley media es un promedio simple: cero punto ocho por ciento.
 
-00:01:02.910 --> 00:01:08.972
-Al restar nueve punto seis de doce, quedan dos punto cuatro toneladas de
+00:01:05.860 --> 00:01:11.108
+Los otros cuatro tramos quedan bajo el corte y suman cuarenta metros.
 
-00:01:08.972 --> 00:01:13.635
-cobre no recuperado. En este balance simplificado, ambas cantidades suman
+00:01:11.108 --> 00:01:15.481
+Treinta metros más cuarenta metros devuelven los setenta metros perforados.
 
-00:01:13.635 --> 00:01:15.500
-las doce toneladas iniciales.
+00:01:15.481 --> 00:01:18.980
+Si la suma no cierra, revisa la regla.
 
-00:01:18.500 --> 00:01:23.225
+00:01:21.980 --> 00:01:27.843
 Pausa y ejecuta los dos gráficos. Descarga las imágenes y escribe tres
 
-00:01:23.225 --> 00:01:26.769
-observaciones con sus unidades. Incluye una limitación: estos datos
+00:01:27.843 --> 00:01:32.729
+observaciones con sus unidades. Incluye una limitación: un solo sondaje
 
-00:01:26.769 --> 00:01:29.919
-simulados no predicen el comportamiento de otra operación.
+00:01:32.729 --> 00:01:35.660
+simulado no describe todo un yacimiento.
