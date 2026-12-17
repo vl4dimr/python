@@ -14,13 +14,14 @@
     5: ['Planifica tu proyecto', 'Elige una ruta y completa tu ficha. Es lo que entregarás hoy.']
   };
   let limpiar = [], actual = { v: 'inicio' };
+  const RF = window.REFUERZO || null;
 
   /* ---------- rutas ---------- */
   function primeraPendiente(n) { for (let k = 1; k <= 6; k++) if (!A.avanceEst(n, k).listo) return k; return 1; }
   function ruta() {
     const p = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
     if (p[0] === 'dia') { const n = +p[1]; if (n >= 1 && n <= 5) { let k = +p[2]; if (!(k >= 1 && k <= 6)) k = primeraPendiente(n); return { v: 'dia', n, k }; } }
-    if (p[0] === 'glosario' || p[0] === 'avance') return { v: p[0] };
+    if (p[0] === 'glosario' || p[0] === 'avance' || (p[0] === 'refuerzo' && RF)) return { v: p[0] };
     return { v: 'inicio' };
   }
   function pinta() {
@@ -29,7 +30,7 @@
     if (!tieneAcceso()) { document.body.classList.add('cerrado'); actual = { v: 'puerta' }; puerta(); window.scrollTo(0, 0); return; }
     document.body.classList.remove('cerrado');
     actual = ruta();
-    if (actual.v === 'dia') dia(actual.n, actual.k); else if (actual.v === 'glosario') glosario(); else if (actual.v === 'avance') avance(); else inicio();
+    if (actual.v === 'dia') dia(actual.n, actual.k); else if (actual.v === 'glosario') glosario(); else if (actual.v === 'avance') avance(); else if (actual.v === 'refuerzo') refuerzo(); else inicio();
     cromo();
     window.scrollTo(0, 0);
     try { app.focus({ preventScroll: true }); } catch (_) {}
@@ -53,7 +54,7 @@
     const sig = $('#sig'); if (sig) sig.classList.toggle('ghost', !A.avanceEst(n, actual.k).listo);
   }
   A.alMarcar((id, v) => {
-    cromo();
+    cromo(); rfAnillo();
     const m = /^d(\d)/.exec(id);
     if (v && m && A.avanceDia(+m[1]).pct === 100) aviso('Sesión del ' + C.days[+m[1] - 1].day.toLowerCase() + ' completa. Buen trabajo.');
   });
@@ -113,6 +114,7 @@
   function cdHTML(ms) { const t = Math.max(0, Math.floor(ms / 1000)), d = Math.floor(t / 86400), h = Math.floor(t % 86400 / 3600), m = Math.floor(t % 3600 / 60), s = t % 60, p = v => String(v).padStart(2, '0'); return (d ? '<span><b>' + p(d) + '</b>d</span><i>:</i>' : '') + '<span><b>' + p(h) + '</b>h</span><i>:</i><span><b>' + p(m) + '</b>m</span><i>:</i><span><b>' + p(s) + '</b>s</span>'; }
   function bandHTML(s) {
     if (s.e === 'fin') return '<span class="live off">Taller terminado</span><div class="band-t"><b>El material sigue abierto</b><span>Repite cualquier sesión y termina tus retos pendientes.</span></div><a class="btn band-b" href="#/avance">Ver mi avance</a>';
+    if (RF && A.hoyLima() === RF.fecha && s.n === RF.dia) return '<span class="live ' + (s.e === 'vivo' ? 'on' : 'off') + '">' + (s.e === 'vivo' ? 'En vivo' : 'Hoy') + '</span><div class="band-t"><b>Hoy, clase virtual · Refuerzo de listas, if y for</b><span>' + (s.e === 'vivo' ? 'Estamos en clase. La sesión termina en' : 'La sesión empieza a las 3:00 p. m. Faltan') + '</span></div><div class="cd" id="cd" role="timer" aria-label="Cuenta regresiva"></div><a class="btn band-b" href="#/refuerzo">Entrar al refuerzo ' + ICON.right + '</a>';
     const d = C.days[s.n - 1], hoy = A.diaDeHoy() === s.n;
     return '<span class="live ' + (s.e === 'vivo' ? 'on' : 'off') + '">' + (s.e === 'vivo' ? 'En vivo' : hoy ? 'Hoy' : 'Próxima sesión') + '</span><div class="band-t"><b>' + d.day + ' ' + d.date + ' · ' + esc(d.title) + '</b><span>' + (s.e === 'vivo' ? 'Estamos en clase. La sesión termina en' : 'La sesión empieza a las 3:00 p. m. Faltan') + '</span></div><div class="cd" id="cd" role="timer" aria-label="Cuenta regresiva"></div><a class="btn band-b" href="#/dia/' + s.n + '">' + (puede(s.n) ? 'Entrar a la sesión ' : 'Ver el adelanto ') + ICON.right + '</a>';
   }
@@ -133,8 +135,10 @@
     const hoy = A.diaDeHoy(), s0 = sesion(), v0 = C.videos[0], nom = ((S().acceso || {}).nombre || '').split(' ')[0], t = A.avanceTotal();
     const nCel = Object.values(X.celdas).reduce((a, b) => a + b.length, 0), nRet = Object.values(X.retos).reduce((a, b) => a + b.length, 0);
     const dn = hoy || s0.n, cta = s0.e === 'fin' ? ['#/avance', 'Ver mi avance'] : !puede(dn) ? ['#/dia/' + dn, 'Ver el adelanto del ' + C.days[dn - 1].day.toLowerCase()] : hoy ? ['#/dia/' + hoy, 'Entrar a la sesión de hoy'] : ['#/dia/' + s0.n, 'Empezar por el ' + C.days[s0.n - 1].day.toLowerCase()];
+    const rfHoy = RF && A.hoyLima() === RF.fecha; if (rfHoy) { cta[0] = '#/refuerzo'; cta[1] = 'Entrar al refuerzo de hoy'; }
     app.innerHTML =
       '<section class="band" aria-label="Sesión en curso"><div class="wrap band-in" id="band"></div></section>' +
+      (RF && !(rfHoy && s0.n === RF.dia) ? '<section class="rf-aviso" aria-label="Refuerzo"><div class="wrap rf-aviso-in"><span class="badge">' + (rfHoy ? 'Hoy' : 'Refuerzo') + '</span><div><b>Refuerzo: listas, if y for</b><span>' + rfCeldas().length + ' celdas cortas con el sondaje del curso, para repasar a tu ritmo.</span></div><a class="btn ghost sm" href="#/refuerzo">Entrar al refuerzo ' + ICON.right + '</a></div></section>' : '') +
       '<section class="curso"><div class="wrap curso-in"><div class="curso-t"><span class="insignia" aria-hidden="true">' + LOGO + '</span>' + (nom ? '<p class="hola">Hola, ' + esc(nom) + '</p>' : '') +
       '<h1>Taller de Python práctico con ayuda de la IA</h1><p class="curso-m"><b>Geología</b> · UNA Puno</p><p class="curso-m">Del 14 al 18 de diciembre de 2026 · 3:00 a 5:00 p. m.</p>' +
       '<ul class="chips"><li>' + ICO.nivel + ' Nivel inicial</li><li>' + ICO.cal + ' 5 sesiones</li><li>' + ICO.reloj + ' 10 horas en sala</li><li>' + ICO.code + ' ' + nCel + ' celdas de Python</li><li>' + ICO.reto + ' ' + nRet + ' retos</li></ul>' +
@@ -220,6 +224,7 @@
       for (let k = 2; k <= 6; k++) { const m = metaEst(d, k); r.push({ t: m[0], s: D + ' · ' + EST[k - 1][0], h: '#/dia/' + n + '/' + k, x: m[1] }); }
       X.celdas[n].forEach(c => r.push({ t: c.titulo, s: D + ' · Celda de Python', h: '#/dia/' + n + '/3', id: c.id, x: c.texto + ' ' + c.codigo }));
       X.retos[n].forEach(c => r.push({ t: c.titulo, s: D + ' · Reto', h: '#/dia/' + n + '/5', id: c.id, x: c.texto })); });
+    if (RF) { r.push({ t: 'Refuerzo: ' + RF.titulo, s: 'Refuerzo', h: '#/refuerzo', x: RF.lead + ' arreglo array lista condición ciclo' }); rfCeldas().forEach(c => r.push({ t: c.titulo, s: 'Refuerzo · Celda de Python', h: '#/refuerzo', id: c.id, x: c.texto + ' ' + c.codigo })); }
     X.glosario.forEach(g => r.push({ t: g[0], s: 'Glosario', h: '#/glosario', g: g[0], x: g[1] }));
     r.forEach(e => { e.nt = sinTilde(e.t); e.nx = sinTilde(e.s + ' ' + e.x); });
     return r;
@@ -257,7 +262,7 @@
     document.title = d.day + ': ' + d.title + ' · Python práctico';
     const ant = k > 1 ? ['#/dia/' + n + '/' + (k - 1), EST[k - 2][0]] : n > 1 ? ['#/dia/' + (n - 1) + '/6', C.days[n - 2].day] : ['#/', 'Inicio'];
     const sig = k < 6 ? ['#/dia/' + n + '/' + (k + 1), 'Siguiente: ' + EST[k][0]] : n < 5 ? ['#/dia/' + (n + 1) + '/1', 'Siguiente sesión: ' + C.days[n].day] : ['#/avance', 'Ver mi avance'];
-    app.innerHTML = '<div class="wrap">' + (n > 1 && Date.now() < abreMs(n) ? '<p class="note">Vista de docente. Los participantes solo ven un adelanto de esta sesión hasta ' + abreTxt(n) + '</p>' : '') + '<header class="dia-h"><div><p class="over">Sesión ' + n + ' de 5' + (A.diaDeHoy() === n ? ' <span class="badge">Hoy</span>' : '') + '</p><h1>' + esc(d.title) + '</h1><ul class="chips"><li>' + ICO.cal + ' ' + d.day + ' ' + d.date + '</li><li>' + ICO.reloj + ' 3:00 a 5:00 p. m.</li><li>' + ICO.code + ' ' + X.celdas[n].length + ' celdas de Python</li><li>' + ICO.reto + ' ' + X.retos[n].length + ' retos</li><li class="cu">' + ICO.cu + ' <b>Cu</b> = símbolo del cobre</li></ul><p class="lead">' + esc(d.goal) + '</p></div><div class="dia-ring" id="dia-ring"></div></header>' +
+    app.innerHTML = '<div class="wrap">' + (RF && n === RF.dia ? '<p class="note rf-nota">Antes de esta sesión conviene el <a href="#/refuerzo">refuerzo de listas, if y for</a>: el perfil del sondaje usa esas mismas piezas.</p>' : '') + (n > 1 && Date.now() < abreMs(n) ? '<p class="note">Vista de docente. Los participantes solo ven un adelanto de esta sesión hasta ' + abreTxt(n) + '</p>' : '') + '<header class="dia-h"><div><p class="over">Sesión ' + n + ' de 5' + (A.diaDeHoy() === n ? ' <span class="badge">Hoy</span>' : '') + '</p><h1>' + esc(d.title) + '</h1><ul class="chips"><li>' + ICO.cal + ' ' + d.day + ' ' + d.date + '</li><li>' + ICO.reloj + ' 3:00 a 5:00 p. m.</li><li>' + ICO.code + ' ' + X.celdas[n].length + ' celdas de Python</li><li>' + ICO.reto + ' ' + X.retos[n].length + ' retos</li><li class="cu">' + ICO.cu + ' <b>Cu</b> = símbolo del cobre</li></ul><p class="lead">' + esc(d.goal) + '</p></div><div class="dia-ring" id="dia-ring"></div></header>' +
       '<nav class="steps" aria-label="Estaciones de la sesión">' + EST.map((e, i) => '<a href="#/dia/' + n + '/' + (i + 1) + '" data-est="' + (i + 1) + '"' + (k === i + 1 ? ' aria-current="step"' : '') + '><span class="st-n">' + (i + 1) + '</span><span class="st-t"><b>' + EICO[i] + e[0] + '</b><small>' + e[1] + '</small></span></a>').join('') + '</nav>' +
       '<section class="station" id="station" aria-label="' + EST[k - 1][0] + '"></section>' +
       '<nav class="pager" aria-label="Avanzar"><a class="btn ghost" href="' + ant[0] + '">' + ICON.left + ' ' + ant[1] + '</a><a class="btn ghost" id="sig" href="' + sig[0] + '">' + sig[1] + ' ' + ICON.right + '</a></nav></div>';
@@ -349,6 +354,43 @@
   }
 
   /* ---------- glosario ---------- */
+  /* ---------- refuerzo: listas, if y for (assets/refuerzo.js) ---------- */
+  const rfCeldas = () => RF ? RF.bloques.reduce((a, b) => a.concat(b.celdas), []) : [];
+  function rfAnillo() {
+    const r = $('#rf-ring'); if (!r || !RF) return;
+    const t = rfCeldas(), k = t.filter(c => A.hecho(c.id)).length;
+    r.innerHTML = A.anillo(Math.round(100 * k / t.length), 64) + '<span><b>' + k + ' de ' + t.length + '</b>celdas hechas</span>';
+    RF.bloques.forEach(b => { const a = $('[data-rfb="' + b.id + '"]'); if (!a) return; const kk = b.celdas.filter(c => A.hecho(c.id)).length; a.classList.toggle('done', kk === b.celdas.length); $('small', a).textContent = kk + ' de ' + b.celdas.length; });
+    const fin = $('#rf-fin'); if (fin) fin.hidden = k < t.length;
+  }
+  const rfFormula = f => '<div class="rf-f" role="img" aria-label="' + esc(f.izq + ' = ' + (f.expr || f.num + ' entre ' + f.den)) + '"><span class="rf-f-i">' + esc(f.izq) + '</span><span>=</span>' + (f.expr ? '<span>' + esc(f.expr) + '</span>' : '<span class="rf-frac"><span>' + esc(f.num) + '</span><span>' + esc(f.den) + '</span></span>') + (f.ej ? '<span class="rf-f-ej">' + esc(f.ej) + '</span>' : '') + '</div>';
+  const RFFIG = {
+    lista: () => '<figure class="rf-fig"><div class="rf-lista"><span class="rf-lab">posición</span>' + RF.leyes.map((v, i) => '<span class="rf-pos">' + i + '</span>').join('') + '<span class="rf-lab">ley (%)</span>' + RF.leyes.map(v => '<span class="rf-val">' + v + '</span>').join('') + '<span class="rf-lab">tramo (m)</span>' + RF.leyes.map((v, i) => '<span class="rf-tr">' + i * 10 + '–' + (i + 1) * 10 + '</span>').join('') + '</div><figcaption>La lista leyes_pct del sondaje. leyes_pct[0] es 0.1 y leyes_pct[6] es 0.3. Con siete datos no existe la posición 7.</figcaption></figure>',
+    si: () => '<figure class="rf-fig"><div class="rf-si"><div class="rf-q"><code>ley &gt;= corte_pct</code><small>¿La ley alcanza el corte?</small></div><div class="rf-ram"><div class="rf-r si"><b>Sí: True</b><span>Ejecuta las líneas que están bajo el if.</span><code>"Cumple corte"</code></div><div class="rf-r no"><b>No: False</b><span>Ejecuta las líneas que están bajo el else.</span><code>"Bajo corte"</code></div></div></div><figcaption>Una pregunta, dos caminos. Solo se ejecuta uno de los dos.</figcaption></figure>',
+    vueltas: () => '<figure class="rf-fig"><div class="rf-vueltas">' + RF.leyes.map((v, i) => '<span><small>vuelta ' + (i + 1) + '</small><code>ley = ' + v + '</code></span>').join('') + '</div><figcaption>Siete datos, siete vueltas. Después de la última, Python sigue con la primera línea que no tiene sangría.</figcaption></figure>'
+  };
+  function refuerzo() {
+    document.title = 'Refuerzo: ' + RF.titulo + ' · Python práctico';
+    const hoyR = A.hoyLima() === RF.fecha, todas = rfCeldas(), nRetos = todas.filter(c => c.reto).length;
+    let i = 0;
+    app.innerHTML = '<div class="wrap narrow rf"><header class="dia-h"><div><p class="over">Refuerzo' + (hoyR ? ' <span class="badge">Hoy · clase virtual</span>' : '') + '</p><h1>' + esc(RF.titulo) + '</h1><ul class="chips"><li>' + ICO.cal + ' ' + esc(RF.cuando) + '</li><li>' + ICO.code + ' ' + todas.length + ' celdas de Python</li><li>' + ICO.reto + ' ' + nRetos + ' retos</li></ul><p class="lead">' + esc(RF.lead) + '</p></div><div class="dia-ring" id="rf-ring"></div></header>' +
+      '<section class="panel rf-como">' + h3('monitor', 'Cómo trabajamos en la clase virtual') + '<ol>' + RF.como.map(t => '<li>' + esc(t) + '</li>').join('') + '</ol></section>' +
+      '<nav class="rf-nav" aria-label="Partes del refuerzo">' + RF.bloques.map((b, j) => '<button type="button" data-rfb="' + b.id + '"><span class="rf-n">' + (j + 1) + '</span><span><b>' + esc(b.corto) + '</b><small></small></span></button>').join('') + '</nav>' +
+      '<div class="pybar"><span class="chip" id="pychip"></span><button type="button" class="btn ghost sm" id="pyreset">' + ik('rotate-ccw') + ' Reiniciar Python</button><span class="hint">Cada celda trae sus datos: puedes empezar por cualquiera.</span></div>' +
+      RF.bloques.map((b, j) => '<section class="rf-b" id="' + b.id + '">' + h2(b.icono, 'Parte ' + (j + 1) + '. ' + esc(b.titulo)) + '<div class="panel rf-idea">' + b.idea.map(t => '<p>' + esc(t) + '</p>').join('') + (b.figura ? RFFIG[b.figura]() : '') +
+        (b.errores ? '<details class="rf-err"><summary>Errores que vas a ver en esta parte</summary><dl>' + b.errores.map(e => '<div><dt>' + esc(e[0]) + '</dt><dd>' + esc(e[1]) + '</dd></div>').join('') + '</dl></details>' : '') + '</div>' +
+        b.celdas.map(c => (c.formula ? rfFormula(c.formula) : '') + W.celdaHTML(c, i++)).join('') + '</section>').join('') +
+      '<section class="panel rf-cierre">' + h3('flag', 'Números de control del sondaje') + '<p>' + esc(RF.cierre) + '</p><p class="rf-ok" id="rf-fin" hidden>' + ICON.check + ' Terminaste las ' + todas.length + ' celdas del refuerzo. Buen trabajo.</p></section>' +
+      '<nav class="pager" aria-label="Avanzar"><a class="btn ghost" href="#/">' + ICON.left + ' Inicio</a><a class="btn ghost" href="#/dia/' + RF.dia + '">Sesión del jueves ' + ICON.right + '</a></nav></div>';
+    todas.forEach(c => W.bindCelda(c, $('#' + c.id, app), 2));
+    $$('[data-rfb]', app).forEach(b => b.onclick = () => { const el = document.getElementById(b.dataset.rfb); if (el) el.scrollIntoView({ block: 'start' }); });
+    const chip = $('#pychip', app), pone = e => { const c = CHIP[e] || CHIP.inactivo; chip.className = 'chip ' + c[0]; chip.textContent = c[1]; };
+    pone(window.Py.estado()); limpiar.push(window.Py.alCambiar(pone));
+    $('#pyreset', app).onclick = () => { window.Py.stop(); window.Py.warm(); aviso('Python se reinició. Aquí cada celda trae sus datos: ejecuta la que quieras.'); };
+    window.Py.warm();
+    rfAnillo();
+  }
+
   function glosario() {
     document.title = 'Glosario · Python práctico';
     const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
