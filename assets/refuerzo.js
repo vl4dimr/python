@@ -5,7 +5,10 @@ window.REFUERZO = {
   fecha: '2026-12-17',
   dia: 4,
   titulo: 'Listas, if y for',
-  cuando: 'Jueves 17 dic · clase virtual',
+  cuando: 'Jueves 17 dic · 7:00 a 9:00 p. m. · clase virtual',
+  inicio: '19:00',
+  horario: '7:00 a 9:00 p. m.',
+  empieza: '7:00 p. m.',
   lead: 'Vamos despacio y sobre lo mismo: la lista, la decisión con if y la repetición con for. Con esas tres piezas se resuelve casi todo lo que hoy haces a mano con una columna de leyes. Los datos son los del sondaje del curso: siete tramos de 10 m, cada uno con su ley de cobre.',
   leyes: ['0.1', '0.3', '0.6', '1.0', '0.8', '0.4', '0.3'],
   como: [
